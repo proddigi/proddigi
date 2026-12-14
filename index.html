@@ -2924,7 +2924,7 @@
 
       function registerRevealTargets(root = document) {
         const targets = root.querySelectorAll(
-          "#portafoli .section-header, #portafoli .filter-bar, #serveis .section-header, #estudi .section-header, #contacte .section-header, article.project-card, article.service-item, .studio-content, .studio-metrics > div, .studio-split figure, .contact-details, form.contact-form, footer .footer-inner"
+          "#portafoli .section-header, #portafoli .filter-bar, #serveis .section-header, #estudi .section-header, #contacte .section-header, article.project-card, article.service-item, .studio-content, .studio-metrics > div, .studio-split figure, .contact-details, form.contact-form"
         );
         const filterBarEl = root.querySelector?.("#portafoli .filter-bar");
         if (filterBarEl) filterBarEl.style.setProperty("--reveal-delay", "90ms");
