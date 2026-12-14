@@ -1,5 +1,5 @@
 /* TEAM */
-Development: Xarop.com
+Development: xarop.com
 Location: Barcelona, Catalonia, Spain
 
 /* SITE */
