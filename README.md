@@ -26,6 +26,30 @@ The Vercel project is connected to this GitHub repository. Pushing a commit to
 `main` triggers a production deployment; pushes to other branches and pull
 requests create preview deployments.
 
+## Section URLs and search indexing
+
+The main navigation provides direct URLs for each section:
+
+| Section | URL |
+| --- | --- |
+| Home | `https://proddigi.xarop.dev/` |
+| Portfolio | `https://proddigi.xarop.dev/portafoli` |
+| Services | `https://proddigi.xarop.dev/serveis` |
+| Studio | `https://proddigi.xarop.dev/estudi` |
+| Contact | `https://proddigi.xarop.dev/contacte` |
+
+Vercel rewrites these paths to the single-page site, which scrolls to the
+requested section and updates its page metadata and canonical URL. The sitemap
+is available at `https://proddigi.xarop.dev/sitemap.xml`, and
+`https://proddigi.xarop.dev/robots.txt` points crawlers to it.
+`https://proddigi.xarop.dev/humans.txt` credits development to Xarop.com in
+Barcelona.
+
+The sitemap and canonical host are currently `proddigi.xarop.dev` during the
+development phase. `proddigi.com` still serves a separate existing website, so
+do not switch the sitemap or canonical URLs to that domain until it is
+connected to this Vercel project.
+
 ## Stack and architecture
 
 - **Frontend:** A single semantic HTML5 document in `index.html`, with Vanilla
@@ -137,6 +161,13 @@ After a deployment, check the website and both JSON endpoints:
 
 ```text
 https://proddigi.vercel.app/
+https://proddigi.xarop.dev/portafoli
+https://proddigi.xarop.dev/serveis
+https://proddigi.xarop.dev/estudi
+https://proddigi.xarop.dev/contacte
+https://proddigi.xarop.dev/sitemap.xml
+https://proddigi.xarop.dev/robots.txt
+https://proddigi.xarop.dev/humans.txt
 https://proddigi.vercel.app/api/vimeo/portfolio
 https://proddigi.vercel.app/api/vimeo/showreel
 ```

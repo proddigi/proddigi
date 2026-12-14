@@ -1,0 +1,8 @@
+/* TEAM */
+Development: Xarop.com
+Location: Barcelona, Catalonia, Spain
+
+/* SITE */
+Name: Proddigi
+Organization: Proddigi Films, S.L.
+URL: https://proddigi.xarop.dev

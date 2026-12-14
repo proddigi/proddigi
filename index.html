@@ -8,12 +8,14 @@
       name="description"
       content="Estudi de producció audiovisual i direcció creativa a Barcelona. Cinema publicitari, documentals, contingut corporatiu i esdeveniments."
     />
+    <link rel="canonical" href="https://proddigi.xarop.dev/" />
     <meta property="og:title" content="proddigi — Estudi de Producció Audiovisual a Barcelona" />
     <meta
       property="og:description"
       content="Estudi de producció audiovisual i direcció creativa a Barcelona. Cinema publicitari, documentals, contingut corporatiu i esdeveniments."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://proddigi.xarop.dev/" />
     <meta name="twitter:card" content="summary_large_image" />
     <script>
       document.addEventListener(
@@ -1455,7 +1457,7 @@
     <!-- STICKY HEADER -->
     <header>
       <div class="container header-inner">
-        <a href="#inici" class="brand" aria-label="proddigi">
+        <a href="/" class="brand" aria-label="proddigi" data-section="inici">
           <img
             class="brand-logo"
             src="./images/logo-proddigi.png"
@@ -1466,11 +1468,11 @@
         </a>
 
         <nav aria-label="Navegació principal" id="desktop-nav">
-          <a href="#inici" data-section="inici" data-i18n="nav.home" aria-current="true">Inici</a>
-          <a href="#portafoli" data-section="portafoli" data-i18n="nav.portfolio">Portafoli</a>
-          <a href="#serveis" data-section="serveis" data-i18n="nav.services">Serveis</a>
-          <a href="#estudi" data-section="estudi" data-i18n="nav.studio">Estudi</a>
-          <a href="#contacte" data-section="contacte" data-i18n="nav.contact">Contacte</a>
+          <a href="/" data-section="inici" data-i18n="nav.home" aria-current="true">Inici</a>
+          <a href="/portafoli" data-section="portafoli" data-i18n="nav.portfolio">Portafoli</a>
+          <a href="/serveis" data-section="serveis" data-i18n="nav.services">Serveis</a>
+          <a href="/estudi" data-section="estudi" data-i18n="nav.studio">Estudi</a>
+          <a href="/contacte" data-section="contacte" data-i18n="nav.contact">Contacte</a>
         </nav>
 
         <div class="header-controls">
@@ -1513,11 +1515,11 @@
     <!-- MOBILE FULLSCREEN HAMBURGER DRAWER -->
     <div id="mobile-drawer" class="mobile-drawer" hidden>
       <nav aria-label="Navegació mòbil" id="mobile-nav">
-        <a href="#inici" data-section="inici" data-i18n="nav.home" aria-current="true">Inici</a>
-        <a href="#portafoli" data-section="portafoli" data-i18n="nav.portfolio">Portafoli</a>
-        <a href="#serveis" data-section="serveis" data-i18n="nav.services">Serveis</a>
-        <a href="#estudi" data-section="estudi" data-i18n="nav.studio">Estudi</a>
-        <a href="#contacte" data-section="contacte" data-i18n="nav.contact">Contacte</a>
+        <a href="/" data-section="inici" data-i18n="nav.home" aria-current="true">Inici</a>
+        <a href="/portafoli" data-section="portafoli" data-i18n="nav.portfolio">Portafoli</a>
+        <a href="/serveis" data-section="serveis" data-i18n="nav.services">Serveis</a>
+        <a href="/estudi" data-section="estudi" data-i18n="nav.studio">Estudi</a>
+        <a href="/contacte" data-section="contacte" data-i18n="nav.contact">Contacte</a>
       </nav>
 
       <div class="mobile-drawer-footer">
@@ -1754,8 +1756,8 @@
           <a href="https://xarop.com" target="_blank" rel="noopener noreferrer">xarop.com</a>
         </span>
         <div class="footer-links">
-          <a href="#inici" data-i18n="nav.home">Inici</a>
-          <a href="#portafoli" data-i18n="nav.portfolio">Portafoli</a>
+          <a href="/" data-section="inici" data-i18n="nav.home">Inici</a>
+          <a href="/portafoli" data-section="portafoli" data-i18n="nav.portfolio">Portafoli</a>
           <a href="https://vimeo.com/proddigi" target="_blank" rel="noopener noreferrer">Vimeo</a>
           <a href="mailto:hola@proddigi.com">hola@proddigi.com</a>
         </div>
@@ -1802,6 +1804,28 @@
         i18n: {
           ca: {
             pageTitle: "proddigi — Estudi de Producció Audiovisual a Barcelona",
+            seo: {
+              inici: {
+                title: "Proddigi — Producció audiovisual a Barcelona",
+                description: "Estudi de producció audiovisual i direcció creativa a Barcelona. Cinema publicitari, documentals, contingut corporatiu i esdeveniments."
+              },
+              portafoli: {
+                title: "Portafoli audiovisual a Barcelona | Proddigi",
+                description: "Portafoli de Proddigi: publicitat, documentals, contingut corporatiu i esdeveniments produïts a Barcelona per a marques locals i internacionals."
+              },
+              serveis: {
+                title: "Serveis de producció audiovisual | Proddigi",
+                description: "Producció audiovisual, direcció creativa i postproducció a Barcelona: rodatges, cinema de marca, color i so."
+              },
+              estudi: {
+                title: "Estudi audiovisual a Barcelona | Proddigi",
+                description: "Coneix l'estudi audiovisual de Proddigi a l'Eixample de Barcelona, especialitzat en producció, postproducció, color i so."
+              },
+              contacte: {
+                title: "Contacte | Proddigi — Producció audiovisual",
+                description: "Contacta amb Proddigi per parlar de producció audiovisual, direcció creativa o postproducció a Barcelona i arreu del món."
+              }
+            },
             a11y: {
               themeToggle: "Canviar tema clar o fosc",
               openMenu: "Obrir menú",
@@ -1890,6 +1914,28 @@
 
           es: {
             pageTitle: "proddigi — Estudio de Producción Audiovisual en Barcelona",
+            seo: {
+              inici: {
+                title: "Proddigi — Producción audiovisual en Barcelona",
+                description: "Estudio de producción audiovisual y dirección creativa en Barcelona. Cine publicitario, documentales, contenido corporativo y eventos."
+              },
+              portafoli: {
+                title: "Portafolio audiovisual en Barcelona | Proddigi",
+                description: "Portafolio de Proddigi: publicidad, documentales, contenido corporativo y eventos producidos en Barcelona para marcas locales e internacionales."
+              },
+              serveis: {
+                title: "Servicios de producción audiovisual | Proddigi",
+                description: "Producción audiovisual, dirección creativa y postproducción en Barcelona: rodajes, cine de marca, color y sonido."
+              },
+              estudi: {
+                title: "Estudio audiovisual en Barcelona | Proddigi",
+                description: "Conoce el estudio audiovisual de Proddigi en el Eixample de Barcelona, especializado en producción, postproducción, color y sonido."
+              },
+              contacte: {
+                title: "Contacto | Proddigi — Producción audiovisual",
+                description: "Contacta con Proddigi para hablar de producción audiovisual, dirección creativa o postproducción en Barcelona y en todo el mundo."
+              }
+            },
             a11y: {
               themeToggle: "Cambiar tema claro u oscuro",
               openMenu: "Abrir menú",
@@ -1978,6 +2024,28 @@
 
           en: {
             pageTitle: "proddigi — Audiovisual Production Studio in Barcelona",
+            seo: {
+              inici: {
+                title: "Proddigi — Audiovisual Production in Barcelona",
+                description: "Audiovisual production and creative direction studio in Barcelona. Commercials, documentaries, branded content and events."
+              },
+              portafoli: {
+                title: "Audiovisual Portfolio in Barcelona | Proddigi",
+                description: "Explore Proddigi's portfolio of commercials, documentaries, branded content and events produced in Barcelona for global brands."
+              },
+              serveis: {
+                title: "Audiovisual Production Services | Proddigi",
+                description: "Audiovisual production, creative direction and post-production in Barcelona: shoots, brand films, color grading and sound."
+              },
+              estudi: {
+                title: "Film Production Studio in Barcelona | Proddigi",
+                description: "Meet Proddigi's independent film studio in Barcelona, specializing in production, post-production, color grading and sound."
+              },
+              contacte: {
+                title: "Contact Proddigi | Audiovisual Production in Barcelona",
+                description: "Contact Proddigi to discuss audiovisual production, creative direction or post-production in Barcelona and worldwide."
+              }
+            },
             a11y: {
               themeToggle: "Toggle dark or light theme",
               openMenu: "Open menu",
@@ -2412,13 +2480,27 @@
        * APPLICATION STATE & CONTROLLER
        * ========================================================================
        */
+      const SECTION_ROUTES = Object.freeze({
+        inici: "/",
+        portafoli: "/portafoli",
+        serveis: "/serveis",
+        estudi: "/estudi",
+        contacte: "/contacte"
+      });
+      const SEO_ORIGIN = "https://proddigi.xarop.dev";
+
+      function getSectionForPath(pathname) {
+        const normalizedPath = pathname.replace(/\/+$/, "") || "/";
+        return Object.keys(SECTION_ROUTES).find((sectionId) => SECTION_ROUTES[sectionId] === normalizedPath) || "inici";
+      }
+
       const state = {
         lang: "ca",
         theme: "dark",
         activeCategory: "all",
         projects: [],
         loadingPortfolio: true,
-        activeSection: "inici",
+        activeSection: getSectionForPath(window.location.pathname),
         isProgrammaticScroll: false,
         scrollTimer: null
       };
@@ -2447,6 +2529,18 @@
 
       function getT() {
         return PRODDIGI_CMS.i18n[state.lang];
+      }
+
+      function updateSeoMetadata(sectionId = state.activeSection) {
+        const page = getT().seo[sectionId] || getT().seo.inici;
+        const canonicalUrl = `${SEO_ORIGIN}${SECTION_ROUTES[sectionId] || SECTION_ROUTES.inici}`;
+
+        document.title = page.title;
+        document.querySelector('meta[name="description"]').content = page.description;
+        document.querySelector('meta[property="og:title"]').content = page.title;
+        document.querySelector('meta[property="og:description"]').content = page.description;
+        document.querySelector('meta[property="og:url"]').content = canonicalUrl;
+        document.querySelector('link[rel="canonical"]').href = canonicalUrl;
       }
 
       /* ------------------------------------------------------------------------
@@ -2760,7 +2854,7 @@
         htmlEl.setAttribute("lang", lang);
 
         const t = getT();
-        document.title = t.pageTitle;
+        updateSeoMetadata(state.activeSection);
         const currentYear = String(new Date().getFullYear());
 
         document.querySelectorAll("[data-i18n]").forEach((el) => {
@@ -2960,9 +3054,15 @@
         const navLinks = document.querySelectorAll("header nav a, #mobile-nav a");
         const heroStage = document.querySelector(".hero-stage");
         const heroPosterWrap = document.getElementById("hero-poster-wrap");
+        const initialRouteSection = state.activeSection;
 
-        const setActiveLink = (id) => {
+        const setActiveLink = (id, replacePath = false) => {
           state.activeSection = id;
+          updateSeoMetadata(id);
+          const route = SECTION_ROUTES[id];
+          if (replacePath && route && window.location.pathname !== route) {
+            window.history.replaceState(window.history.state, "", route);
+          }
           navLinks.forEach((link) => {
             const isMatch = link.getAttribute("data-section") === id;
             if (isMatch) {
@@ -3005,7 +3105,7 @@
 
           // If user scrolled to the very bottom, activate final section
           if (scrollBottom >= docHeight - 24) {
-            setActiveLink(sections[sections.length - 1].id);
+            setActiveLink(sections[sections.length - 1].id, true);
             return;
           }
 
@@ -3020,14 +3120,18 @@
           }
 
           if (activeId !== state.activeSection) {
-            setActiveLink(activeId);
+            setActiveLink(activeId, true);
           }
         };
 
         let ticking = false;
+        let userHasScrolled = false;
         window.addEventListener(
           "scroll",
           () => {
+            if (!state.isProgrammaticScroll) {
+              userHasScrolled = true;
+            }
             if (!ticking) {
               requestAnimationFrame(() => {
                 updateHeroParallax();
@@ -3046,6 +3150,42 @@
           clearTimeout(state.scrollTimer);
           computeActiveSection();
         };
+
+        const navigateToSection = (sectionId, pushHistory = true) => {
+          const target = document.getElementById(sectionId);
+          const route = SECTION_ROUTES[sectionId];
+          if (!target || !route) return;
+
+          if (pushHistory && window.location.pathname !== route) {
+            window.history.pushState({ sectionId }, "", route);
+          }
+          if (mobileDrawer.classList.contains("open")) {
+            setMobileDrawer(false);
+          }
+
+          target.classList.add("is-visible");
+          state.isProgrammaticScroll = true;
+          setActiveLink(sectionId);
+          clearTimeout(state.scrollTimer);
+          state.scrollTimer = setTimeout(finishProgrammaticScroll, 750);
+          target.scrollIntoView({
+            behavior: prefersReducedMotion.matches ? "auto" : "smooth",
+            block: "start"
+          });
+        };
+
+        document.querySelectorAll("a[data-section]").forEach((anchor) => {
+          anchor.addEventListener("click", (event) => {
+            const sectionId = anchor.getAttribute("data-section");
+            if (!sectionId || !SECTION_ROUTES[sectionId]) return;
+            event.preventDefault();
+            navigateToSection(sectionId);
+          });
+        });
+
+        window.addEventListener("popstate", () => {
+          navigateToSection(getSectionForPath(window.location.pathname), false);
+        });
 
         if ("onscrollend" in window) {
           window.addEventListener("scrollend", finishProgrammaticScroll, { passive: true });
@@ -3075,6 +3215,30 @@
           });
         });
 
+        setActiveLink(state.activeSection);
+        const alignActiveRoute = () => {
+          if (
+            initialRouteSection === "inici" ||
+            userHasScrolled ||
+            state.activeSection !== initialRouteSection
+          ) {
+            return;
+          }
+          const target = document.getElementById(initialRouteSection);
+          if (!target) return;
+          state.isProgrammaticScroll = true;
+          const previousScrollBehavior = htmlEl.style.scrollBehavior;
+          htmlEl.style.scrollBehavior = "auto";
+          target.scrollIntoView({ behavior: "auto", block: "start" });
+          htmlEl.style.scrollBehavior = previousScrollBehavior;
+          clearTimeout(state.scrollTimer);
+          requestAnimationFrame(() => requestAnimationFrame(finishProgrammaticScroll));
+        };
+
+        if (state.activeSection !== "inici") {
+          requestAnimationFrame(alignActiveRoute);
+        }
+
         // Mobile hamburger drawer handlers
         hamburgerBtn.addEventListener("click", () => {
           setMobileDrawer(!mobileDrawer.classList.contains("open"));
@@ -3091,6 +3255,8 @@
             setMobileDrawer(false);
           }
         });
+
+        return alignActiveRoute;
       }
 
       /* ------------------------------------------------------------------------
@@ -3168,11 +3334,11 @@
          ------------------------------------------------------------------------ */
       sweepBrokenImages();
       initTheme();
-      initNavigationAndTransitions();
+      const alignActiveRoute = initNavigationAndTransitions();
       initLanguage();
       initModal();
       initContactForm();
-      loadVimeoData();
+      loadVimeoData().then(alignActiveRoute);
     </script>
   </body>
 </html>

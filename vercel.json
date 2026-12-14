@@ -2,5 +2,12 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
   "buildCommand": "pnpm run build",
-  "outputDirectory": "dist"
+  "outputDirectory": "dist",
+  "trailingSlash": false,
+  "rewrites": [
+    { "source": "/portafoli", "destination": "/index.html" },
+    { "source": "/serveis", "destination": "/index.html" },
+    { "source": "/estudi", "destination": "/index.html" },
+    { "source": "/contacte", "destination": "/index.html" }
+  ]
 }
