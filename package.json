@@ -2,7 +2,13 @@
   "name": "react-example",
   "private": true,
   "version": "0.0.0",
+  "packageManager": "pnpm@10.34.10",
   "type": "module",
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  },
   "scripts": {
     "dev": "tsx server.ts",
     "start": "node server.ts",

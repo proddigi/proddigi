@@ -1100,6 +1100,14 @@
         flex-direction: column;
         gap: 1.25rem;
 
+        & .form-honeypot {
+          position: absolute;
+          left: -10000px;
+          width: 1px;
+          height: 1px;
+          overflow: hidden;
+        }
+
         & .form-row {
           display: grid;
           grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1706,25 +1714,26 @@
             </div>
 
             <form class="contact-form" id="contact-form" novalidate>
+              <input class="form-honeypot" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
               <div class="form-row">
                 <div class="field">
                   <label for="input-name" data-i18n="contact.form.name">Nom</label>
-                  <input id="input-name" name="name" type="text" required autocomplete="name" />
+                  <input id="input-name" name="name" type="text" required maxlength="120" autocomplete="name" />
                 </div>
                 <div class="field">
                   <label for="input-email" data-i18n="contact.form.email">Correu electrònic</label>
-                  <input id="input-email" name="email" type="email" required autocomplete="email" />
+                  <input id="input-email" name="email" type="email" required maxlength="254" autocomplete="email" />
                 </div>
               </div>
 
               <div class="field">
                 <label for="input-type" data-i18n="contact.form.type">Tipus de projecte</label>
-                <select id="input-type" name="projectType"></select>
+                <select id="input-type" name="projectType" required></select>
               </div>
 
               <div class="field">
                 <label for="input-message" data-i18n="contact.form.message">Missatge</label>
-                <textarea id="input-message" name="message" required></textarea>
+                <textarea id="input-message" name="message" required maxlength="8000"></textarea>
               </div>
 
               <div class="form-actions">
@@ -1739,7 +1748,7 @@
 
     <footer>
       <div class="container footer-inner">
-        <span data-i18n="footer.copy">&copy; 2026 proddigi · Barcelona</span>
+        <span data-i18n="footer.copy">&copy; 2026 Proddigi Films, S.L. · Barcelona</span>
         <span class="footer-credit">
           <span data-i18n="footer.developedBy">Desenvolupat a Barcelona per</span>
           <a href="https://xarop.com" target="_blank" rel="noopener noreferrer">xarop.com</a>
@@ -1857,7 +1866,9 @@
                 emailPlaceholder: "isabel@coixetfilms.com",
                 messagePlaceholder: "Dates previstes, format i objectius del projecte...",
                 errorRequired: "Si us plau, completa tots els camps obligatoris.",
-                sent: "Consulta registrada. Et respondrem en menys de 24 hores."
+                sending: "Enviant la consulta...",
+                sent: "Consulta enviada. Et respondrem tan aviat com puguem.",
+                errorSend: "No hem pogut enviar la consulta. Torna-ho a provar més tard."
               }
             },
             modal: {
@@ -1870,7 +1881,7 @@
               post: "Postproducció"
             },
             footer: {
-              copy: "© 2026 proddigi · Barcelona",
+              copy: "© {year} Proddigi Films, S.L. · Barcelona",
               developedBy: "Desenvolupat a Barcelona per"
             }
           },
@@ -1941,7 +1952,9 @@
                 emailPlaceholder: "isabel@coixetfilms.com",
                 messagePlaceholder: "Fechas previstas, formato y objetivos del proyecto...",
                 errorRequired: "Por favor, completa todos los campos obligatorios.",
-                sent: "Consulta registrada. Te responderemos en menos de 24 horas."
+                sending: "Enviando la consulta...",
+                sent: "Consulta enviada. Te responderemos lo antes posible.",
+                errorSend: "No se pudo enviar la consulta. Inténtalo de nuevo más tarde."
               }
             },
             modal: {
@@ -1954,7 +1967,7 @@
               post: "Postproducción"
             },
             footer: {
-              copy: "© 2026 proddigi · Barcelona",
+              copy: "© {year} Proddigi Films, S.L. · Barcelona",
               developedBy: "Desarrollado en Barcelona por"
             }
           },
@@ -2025,7 +2038,9 @@
                 emailPlaceholder: "isabel@coixetfilms.com",
                 messagePlaceholder: "Target shoot dates, deliverables and brief...",
                 errorRequired: "Please complete all required fields.",
-                sent: "Inquiry logged. We will reply within 24 hours."
+                sending: "Sending your inquiry...",
+                sent: "Inquiry sent. We will get back to you as soon as possible.",
+                errorSend: "We couldn't send your inquiry. Please try again later."
               }
             },
             modal: {
@@ -2038,7 +2053,7 @@
               post: "Post-production"
             },
             footer: {
-              copy: "© 2026 proddigi · Barcelona",
+              copy: "© {year} Proddigi Films, S.L. · Barcelona",
               developedBy: "Developed in Barcelona by"
             }
           }
@@ -2740,12 +2755,13 @@
 
         const t = getT();
         document.title = t.pageTitle;
+        const currentYear = String(new Date().getFullYear());
 
         document.querySelectorAll("[data-i18n]").forEach((el) => {
           const key = el.getAttribute("data-i18n");
           const value = resolveI18nKey(t, key);
           if (typeof value === "string") {
-            el.textContent = value;
+            el.textContent = value.replace("{year}", currentYear);
           }
         });
 
@@ -3077,21 +3093,48 @@
       function initContactForm() {
         const form = document.getElementById("contact-form");
         const statusEl = document.getElementById("form-status");
+        const submitButton = form.querySelector('button[type="submit"]');
 
-        form.addEventListener("submit", (event) => {
+        form.addEventListener("submit", async (event) => {
           event.preventDefault();
           const t = getT();
-          const name = form.name.value.trim();
-          const email = form.email.value.trim();
-          const message = form.message.value.trim();
+          const formData = new FormData(form);
+          const name = String(formData.get("name") ?? "").trim();
+          const email = String(formData.get("email") ?? "").trim();
+          const projectType = String(formData.get("projectType") ?? "");
+          const message = String(formData.get("message") ?? "").trim();
+          const website = String(formData.get("website") ?? "");
 
-          if (!name || !email || !email.includes("@") || !message) {
+          if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !projectType || !message) {
             statusEl.textContent = t.contact.form.errorRequired;
             return;
           }
 
-          statusEl.textContent = t.contact.form.sent;
-          form.reset();
+          submitButton.disabled = true;
+          form.setAttribute("aria-busy", "true");
+          statusEl.textContent = t.contact.form.sending;
+
+          try {
+            const response = await fetch("/api/contact", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ name, email, projectType, message, website })
+            });
+            const result = await response.json();
+
+            if (!response.ok || result.success !== true) {
+              throw new Error("Contact request was not accepted");
+            }
+
+            statusEl.textContent = t.contact.form.sent;
+            form.reset();
+          } catch (error) {
+            console.error("Contact form submission failed", error);
+            statusEl.textContent = t.contact.form.errorSend;
+          } finally {
+            submitButton.disabled = false;
+            form.removeAttribute("aria-busy");
+          }
         });
       }
 

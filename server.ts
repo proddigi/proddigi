@@ -2,6 +2,7 @@ import "dotenv/config";
 import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
+import contactHandler from "./api/contact.ts";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -451,6 +452,9 @@ async function startServer() {
   const app = express();
   const PORT = Number(process.env.PORT) || 3000;
   const isProd = process.env.NODE_ENV === "production";
+
+  app.use(express.json({ limit: "16kb" }));
+  app.all("/api/contact", contactHandler);
 
   app.get("/api/vimeo/portfolio", async (req, res) => {
     const forceRefresh = req.query.refresh === "1";

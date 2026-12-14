@@ -1,50 +1,150 @@
-# proddigi — Estudi de Producció Audiovisual (Barcelona)
+# proddigi — Barcelona Audiovisual Production
 
-Interactive one-page portfolio and showreel application for **proddigi** (`proddigi.com`), an audiovisual production studio based in Barcelona.
+The official portfolio and showreel website for **Proddigi Films, S.L.** This
+repository is the primary public-facing project and website for the
+[`proddigi` GitHub account](https://github.com/proddigi).
 
-## Stack & Architecture
+| Resource | URL |
+| --- | --- |
+| Production website | [proddigi.vercel.app](https://proddigi.vercel.app) |
+| Development preview | [proddigi.xarop.dev](https://proddigi.xarop.dev) |
+| GitHub repository | [proddigi/proddigi](https://github.com/proddigi/proddigi) |
+| Vercel project | [proddigi/proddigi](https://vercel.com/proddigi/proddigi) |
 
-- **Frontend**: Single self-contained semantic HTML5 document (`index.html`) with Vanilla CSS (CSS Custom Properties, native CSS nesting, CSS Grid, `clamp()` fluid typography) and Vanilla JavaScript. Zero CSS utility frameworks.
-- **Backend**: Lightweight Express server (`server.ts`) integrating Vite in development and serving live Vimeo metadata endpoints:
-  - `GET /api/vimeo/portfolio` — Queries Vimeo REST API v3 when `VIMEO_ACCESS_TOKEN` is configured, or falls back to live Vimeo public oEmbed metadata (`vimeo.com/api/oembed.json`) merged with studio project data.
-  - `GET /api/vimeo/showreel` — Returns live Vimeo duration and metadata for the studio showreel.
-- **CMS-Ready Data Layer**: All localized copy (`ca`, `es`, `en`) and fallback collection schemas live inside `PRODDIGI_CMS` in `index.html` and `CURATED_PORTFOLIO` in `server.ts`, structured for direct migration to Keystatic CMS collections.
+`proddigi.xarop.dev` is the development-phase preview address. Production
+deployments are hosted on Vercel. The website footer displays the current year
+and credits **Proddigi Films, S.L.** and [xarop.com](https://xarop.com).
 
-## Environment Variables
+## Project and deployment ownership
 
-Copy `.env.example` and configure optional secrets as needed:
+- **GitHub source:** `proddigi/proddigi`
+- **Vercel workspace/project:** `proddigi` / `proddigi`
+- **Vercel account:** `proddigi` (`proddigifilms@gmail.com`)
+- **Production branch:** `main`
+
+The Vercel project is connected to this GitHub repository. Pushing a commit to
+`main` triggers a production deployment; pushes to other branches and pull
+requests create preview deployments.
+
+## Stack and architecture
+
+- **Frontend:** A single semantic HTML5 document in `index.html`, with Vanilla
+  CSS (custom properties, native nesting, CSS Grid and `clamp()`) and Vanilla
+  JavaScript.
+- **Backend:** Express server in `server.ts` for local development and
+  standalone Node hosting.
+- **Vercel API:** Serverless functions in `api/vimeo/` provide
+  `/api/vimeo/portfolio` and `/api/vimeo/showreel`.
+- **Portfolio data:** Localized copy (`ca`, `es`, `en`) and fallback data are
+  defined in `PRODDIGI_CMS` in `index.html` and `CURATED_PORTFOLIO` in
+  `server.ts`.
+
+The Vimeo access token stays server-side. The portfolio endpoint uses the
+authenticated Vimeo API when configured and otherwise falls back to public
+Proddigi Vimeo channel data.
+
+The contact form sends through Microsoft Graph using the client's Microsoft
+365 mailbox. Messages go to `proddigifilms@gmail.com` by default, and the
+visitor's validated email address is set as `Reply-To`. Gmail is only the
+recipient; no Gmail account credentials are needed.
+
+## Local development
+
+Install the pinned package manager with [Corepack](https://nodejs.org/api/corepack.html)
+if `pnpm` is not already available, then install dependencies and start the
+development server:
 
 ```bash
-VIMEO_ACCESS_TOKEN=""   # Optional Vimeo API personal access token
-VIMEO_SHOWCASE_ID=""    # Optional Vimeo Showcase / Album ID
+corepack pnpm install
+corepack pnpm dev
 ```
 
-## Development & Build
+Useful commands:
 
 ```bash
-npm install
-npm run dev      # Starts Express + Vite dev server on port 3000
-npm run build    # Compiles production static bundle to dist/
-npm start        # Runs production server via Node 22 native TypeScript support
-npm run lint     # Runs tsc --noEmit
+corepack pnpm build    # Build the production site into dist/
+corepack pnpm lint     # Type-check with tsc --noEmit
+corepack pnpm start    # Start the production Express server (Node 22+)
 ```
 
 ## Deploy to Vercel
 
-Import `proddigi/proddigi` from GitHub in Vercel. The repository includes Vite
-build settings and serverless functions for `/api/vimeo/portfolio` and
-`/api/vimeo/showreel`. Set `VIMEO_ACCESS_TOKEN` and `VIMEO_SHOWCASE_ID` in the
-Vercel project environment only if authenticated Vimeo API access is needed;
-the token must remain server-side.
+The repository is already configured for Vercel in `vercel.json`:
 
-## Repository Structure
+- **Framework preset:** Vite
+- **Build command:** `pnpm run build`
+- **Output directory:** `dist`
+- **Production branch:** `main`
+- **API functions:** `api/vimeo/portfolio.ts` and `api/vimeo/showreel.ts`
 
-- `index.html` — Complete one-page semantic HTML5, Vanilla CSS, and Vanilla JS application
-- `server.ts` — Express server with Vite middleware and `/api/vimeo/*` routes
-- `public/images/` — Cinema stills for hero, portfolio projects, and Barcelona studio
-- `DESIGN.md` — Visual system, color tokens, typography, and layout rules
-- `AGENTS.md` — Architectural constraints and contributor guidelines
+For a new Vercel project, import `proddigi/proddigi` from GitHub and use the
+repository root as the project root. Vercel detects `pnpm-lock.yaml` and the
+`packageManager` version from `package.json`; pushes to `main` deploy to
+production automatically.
+
+### Vercel environment variables
+
+Configure these under **Project Settings → Environment Variables**. Add the
+Microsoft 365 values to Production and Preview as appropriate:
+
+| Variable | Required | Purpose |
+| --- | --- | --- |
+| `VIMEO_ACCESS_TOKEN` | No | Server-side Vimeo API access token |
+| `VIMEO_SHOWCASE_ID` | No | Optional Vimeo showcase/album ID used with the token |
+| `MS_TENANT_ID` | Yes for contact email | Microsoft Entra tenant ID |
+| `MS_CLIENT_ID` | Yes for contact email | Entra app registration's application/client ID |
+| `MS_CLIENT_SECRET` | Yes for contact email | Entra app secret; store only as a Vercel secret |
+| `CONTACT_FROM_EMAIL` | Yes for contact email | Licensed Exchange Online mailbox authorized to send |
+| `CONTACT_TO_EMAIL` | No | Destination inbox; defaults to `proddigifilms@gmail.com` |
+
+Do not add secrets to the frontend, Git, or this README. Without these
+Microsoft 365 variables, the contact endpoint returns an error and the form
+does not claim the message was sent. The public Vimeo channel fallback remains
+available without the Vimeo variables.
+
+### Configure Microsoft 365 mail delivery
+
+Ask the client's Microsoft 365 administrator to:
+
+1. Confirm the sender address (for example, `hola@proddigi.com`) is an active
+   Exchange Online mailbox.
+2. Register a single-tenant application in Microsoft Entra ID.
+3. Add the Microsoft Graph **Application** permission `Mail.Send` and grant
+   tenant-wide admin consent. The contact endpoint uses the client-credentials
+   flow and sends through `/users/{CONTACT_FROM_EMAIL}/sendMail`.
+4. Restrict the application's mailbox access to the sender mailbox using
+   Exchange Online Application RBAC (or the tenant's approved equivalent).
+5. Create a client secret and enter the tenant ID, client ID, secret, and
+   sender mailbox directly in the Vercel environment settings. Never send the
+   secret through chat, email, or commit it to Git.
+
+The form submits to `POST /api/contact`. The server validates the visitor's
+name, email, project type, and message, then sets the visitor's email as the
+message's `Reply-To`. It only displays the success message after Microsoft
+Graph accepts the message. Set `CONTACT_TO_EMAIL` to another address in Vercel
+if the default Gmail inbox should change.
+
+## Verification
+
+After a deployment, check the website and both JSON endpoints:
+
+```text
+https://proddigi.vercel.app/
+https://proddigi.vercel.app/api/vimeo/portfolio
+https://proddigi.vercel.app/api/vimeo/showreel
+```
+
+## Repository map
+
+- `index.html` — Website, styles, localized content, and client-side behavior
+- `server.ts` — Express development/standalone server and Vimeo data layer
+- `api/vimeo/` — Vercel serverless API functions
+- `vercel.json` — Vercel framework, build, and output configuration
+- `public/images/` — Portfolio and studio imagery
+- `DESIGN.md` — Visual system and layout guidelines
+- `AGENTS.md` — Architecture and engineering constraints
 
 ---
 
-Desenvolupat a Barcelona per [xarop.com](https://xarop.com).
+© 2026 Proddigi Films, S.L. · Barcelona · Developed in Barcelona by
+[xarop.com](https://xarop.com).
