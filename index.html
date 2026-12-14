@@ -3286,28 +3286,41 @@
           form.setAttribute("aria-busy", "true");
           statusEl.textContent = t.contact.form.sending;
 
+          const openMailDraft = () => {
+            const projectSelect = form.querySelector('[name="projectType"]');
+            const projectLabel = projectSelect.selectedOptions[0]?.textContent.trim() || projectType;
+            const subject = `${t.contact.form.mailtoSubject} — ${name}`;
+            const body = [
+              `${t.contact.form.name}: ${name}`,
+              `${t.contact.form.email}: ${email}`,
+              `${t.contact.form.type}: ${projectLabel}`,
+              "",
+              `${t.contact.form.message}:`,
+              message
+            ].join("\n");
+
+            statusEl.textContent = t.contact.form.mailtoFallback;
+            // encodeURIComponent (not URLSearchParams) so spaces become %20, not "+"
+            window.location.href =
+              `mailto:proddigifilms@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+          };
+
           try {
-            const response = await fetch("/api/contact", {
-              method: "POST",
-              headers: { "Content-Type": "application/json" },
-              body: JSON.stringify({ name, email, projectType, message, website })
-            });
+            let response = null;
+            try {
+              response = await fetch("/api/contact", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ name, email, projectType, message, website })
+              });
+            } catch (networkError) {
+              // No backend reachable (e.g. static hosting) → mailto fallback
+              response = null;
+            }
 
-            if (response.status === 503) {
-              const projectSelect = form.querySelector('[name="projectType"]');
-              const projectLabel = projectSelect.selectedOptions[0]?.textContent.trim() || projectType;
-              const subject = `${t.contact.form.mailtoSubject} — ${name}`;
-              const body = [
-                `${t.contact.form.name}: ${name}`,
-                `${t.contact.form.email}: ${email}`,
-                `${t.contact.form.type}: ${projectLabel}`,
-                "",
-                `${t.contact.form.message}:`,
-                message
-              ].join("\n");
-
-              statusEl.textContent = t.contact.form.mailtoFallback;
-              window.location.href = `mailto:proddigifilms@gmail.com?${new URLSearchParams({ subject, body })}`;
+            // Backend missing or not configured (503/404/405/network) → mailto fallback
+            if (!response || [404, 405, 501, 503].includes(response.status)) {
+              openMailDraft();
               return;
             }
 
