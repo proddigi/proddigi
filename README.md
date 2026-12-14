@@ -29,6 +29,14 @@ npm start        # Runs production server via Node 22 native TypeScript support
 npm run lint     # Runs tsc --noEmit
 ```
 
+## Deploy to Vercel
+
+Import `proddigi/proddigi` from GitHub in Vercel. The repository includes Vite
+build settings and serverless functions for `/api/vimeo/portfolio` and
+`/api/vimeo/showreel`. Set `VIMEO_ACCESS_TOKEN` and `VIMEO_SHOWCASE_ID` in the
+Vercel project environment only if authenticated Vimeo API access is needed;
+the token must remain server-side.
+
 ## Repository Structure
 
 - `index.html` — Complete one-page semantic HTML5, Vanilla CSS, and Vanilla JS application

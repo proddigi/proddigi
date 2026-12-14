@@ -2,7 +2,6 @@ import "dotenv/config";
 import express from "express";
 import path from "path";
 import { fileURLToPath } from "url";
-import { createServer as createViteServer } from "vite";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -303,7 +302,7 @@ async function fetchProddigiChannelV2(): Promise<VimeoV2Video[]> {
   }
 }
 
-async function buildPortfolioPayload(forceRefresh = false) {
+export async function buildPortfolioPayload(forceRefresh = false) {
   const now = Date.now();
   if (!forceRefresh && cachedPortfolio && cachedPortfolio.expiresAt > now) {
     return cachedPortfolio.payload;
@@ -428,7 +427,7 @@ async function buildPortfolioPayload(forceRefresh = false) {
   return payload;
 }
 
-async function buildShowreelPayload() {
+export async function buildShowreelPayload() {
   const now = Date.now();
   if (cachedShowreel && cachedShowreel.expiresAt > now) {
     return cachedShowreel.payload;
@@ -465,6 +464,7 @@ async function startServer() {
   });
 
   if (!isProd) {
+    const { createServer: createViteServer } = await import("vite");
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: "spa",
@@ -482,4 +482,6 @@ async function startServer() {
   });
 }
 
-startServer();
+if (process.argv[1] && path.resolve(process.argv[1]) === __filename) {
+  startServer();
+}
