@@ -46,7 +46,11 @@ Proddigi Vimeo channel data.
 The contact form sends through Microsoft Graph using the client's Microsoft
 365 mailbox. Messages go to `proddigifilms@gmail.com` by default, and the
 visitor's validated email address is set as `Reply-To`. Gmail is only the
-recipient; no Gmail account credentials are needed.
+recipient; no Gmail account credentials are needed. Until Microsoft 365 is
+configured, submitting the form opens a prefilled `mailto:` draft to that
+address. The visitor must review and send it from their own email app. A
+`mailto:` draft cannot reliably set `Reply-To`, so the visitor's email is
+included in the message body until Microsoft Graph is configured.
 
 ## Local development
 
@@ -98,9 +102,9 @@ Microsoft 365 values to Production and Preview as appropriate:
 | `CONTACT_TO_EMAIL` | No | Destination inbox; defaults to `proddigifilms@gmail.com` |
 
 Do not add secrets to the frontend, Git, or this README. Without these
-Microsoft 365 variables, the contact endpoint returns an error and the form
-does not claim the message was sent. The public Vimeo channel fallback remains
-available without the Vimeo variables.
+Microsoft 365 variables, the contact endpoint reports that delivery is not
+configured and the form opens a prefilled `mailto:` draft instead. The public
+Vimeo channel fallback remains available without the Vimeo variables.
 
 ### Configure Microsoft 365 mail delivery
 
@@ -121,8 +125,11 @@ Ask the client's Microsoft 365 administrator to:
 The form submits to `POST /api/contact`. The server validates the visitor's
 name, email, project type, and message, then sets the visitor's email as the
 message's `Reply-To`. It only displays the success message after Microsoft
-Graph accepts the message. Set `CONTACT_TO_EMAIL` to another address in Vercel
-if the default Gmail inbox should change.
+Graph accepts the message. If Microsoft 365 is not configured, it opens a
+prefilled `mailto:` draft to `proddigifilms@gmail.com`; the visitor must send
+the draft manually. The submitted email is included in the body because a
+`mailto:` draft cannot reliably set `Reply-To`. Set `CONTACT_TO_EMAIL` to
+another address in Vercel if the default Gmail inbox should change.
 
 ## Verification
 

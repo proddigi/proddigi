@@ -1868,6 +1868,8 @@
                 errorRequired: "Si us plau, completa tots els camps obligatoris.",
                 sending: "Enviant la consulta...",
                 sent: "Consulta enviada. Et respondrem tan aviat com puguem.",
+                mailtoSubject: "Consulta des del web de Proddigi",
+                mailtoFallback: "S'obrirà un esborrany al gestor de correu, si en tens un de configurat. Revisa'l i prem Envia.",
                 errorSend: "No hem pogut enviar la consulta. Torna-ho a provar més tard."
               }
             },
@@ -1954,6 +1956,8 @@
                 errorRequired: "Por favor, completa todos los campos obligatorios.",
                 sending: "Enviando la consulta...",
                 sent: "Consulta enviada. Te responderemos lo antes posible.",
+                mailtoSubject: "Consulta desde la web de Proddigi",
+                mailtoFallback: "Se abrirá un borrador en tu aplicación de correo, si tienes una configurada. Revísalo y pulsa Enviar.",
                 errorSend: "No se pudo enviar la consulta. Inténtalo de nuevo más tarde."
               }
             },
@@ -2040,6 +2044,8 @@
                 errorRequired: "Please complete all required fields.",
                 sending: "Sending your inquiry...",
                 sent: "Inquiry sent. We will get back to you as soon as possible.",
+                mailtoSubject: "Inquiry from the Proddigi website",
+                mailtoFallback: "A draft will open in your email app, if one is configured. Review it and select Send.",
                 errorSend: "We couldn't send your inquiry. Please try again later."
               }
             },
@@ -3120,6 +3126,25 @@
               headers: { "Content-Type": "application/json" },
               body: JSON.stringify({ name, email, projectType, message, website })
             });
+
+            if (response.status === 503) {
+              const projectSelect = form.querySelector('[name="projectType"]');
+              const projectLabel = projectSelect.selectedOptions[0]?.textContent.trim() || projectType;
+              const subject = `${t.contact.form.mailtoSubject} — ${name}`;
+              const body = [
+                `${t.contact.form.name}: ${name}`,
+                `${t.contact.form.email}: ${email}`,
+                `${t.contact.form.type}: ${projectLabel}`,
+                "",
+                `${t.contact.form.message}:`,
+                message
+              ].join("\n");
+
+              statusEl.textContent = t.contact.form.mailtoFallback;
+              window.location.href = `mailto:proddigifilms@gmail.com?${new URLSearchParams({ subject, body })}`;
+              return;
+            }
+
             const result = await response.json();
 
             if (!response.ok || result.success !== true) {
