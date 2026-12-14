@@ -6,25 +6,19 @@ repository is the primary public-facing project and website for the
 
 | Resource | URL |
 | --- | --- |
-| Production website | [proddigi.vercel.app](https://proddigi.vercel.app) |
-| Development preview | [proddigi.xarop.dev](https://proddigi.xarop.dev) |
+| Production website | [proddigi.xarop.dev](https://proddigi.xarop.dev) |
+| Development preview | [proddigi.github.io/](https://proddigi.github.io/) (GitHub Pages) |
 | GitHub repository | [proddigi/proddigi](https://github.com/proddigi/proddigi) |
-| Vercel project | [proddigi/proddigi](https://vercel.com/proddigi/proddigi) |
 
 `proddigi.xarop.dev` is the development-phase preview address. Production
-deployments are hosted on Vercel. The website footer displays the current year
+deployments are hosted on GitHub Pages. The website footer displays the current year
 and credits **Proddigi Films, S.L.** and [xarop.com](https://xarop.com).
 
 ## Project and deployment ownership
 
 - **GitHub source:** `proddigi/proddigi`
-- **Vercel workspace/project:** `proddigi` / `proddigi`
-- **Vercel account:** `proddigi` (`proddigifilms@gmail.com`)
+- **Hosting:** GitHub Pages (static site built from `dist/`)
 - **Production branch:** `main`
-
-The Vercel project is connected to this GitHub repository. Pushing a commit to
-`main` triggers a production deployment; pushes to other branches and pull
-requests create preview deployments.
 
 ## Section URLs and search indexing
 
@@ -38,7 +32,7 @@ The main navigation provides direct URLs for each section:
 | Studio | `https://proddigi.xarop.dev/estudi` |
 | Contact | `https://proddigi.xarop.dev/contacte` |
 
-Vercel rewrites these paths to the single-page site, which scrolls to the
+GitHub Pages must serve the single-page site for these paths (for example with a `404.html` copy of `index.html`), which scrolls to the
 requested section and updates its page metadata and canonical URL. The sitemap
 is available at `https://proddigi.xarop.dev/sitemap.xml`, and
 `https://proddigi.xarop.dev/robots.txt` points crawlers to it.
@@ -48,7 +42,7 @@ Barcelona.
 The sitemap and canonical host are currently `proddigi.xarop.dev` during the
 development phase. `proddigi.com` still serves a separate existing website, so
 do not switch the sitemap or canonical URLs to that domain until it is
-connected to this Vercel project.
+connected to GitHub Pages.
 
 ## Stack and architecture
 
@@ -57,8 +51,9 @@ connected to this Vercel project.
   JavaScript.
 - **Backend:** Express server in `server.ts` for local development and
   standalone Node hosting.
-- **Vercel API:** Serverless functions in `api/vimeo/` provide
-  `/api/vimeo/portfolio` and `/api/vimeo/showreel`.
+- **Legacy Vercel API:** Serverless functions in `api/vimeo/` provided
+  `/api/vimeo/portfolio` and `/api/vimeo/showreel`. GitHub Pages is static and
+  cannot run them (see below).
 - **Portfolio data:** Localized copy (`ca`, `es`, `en`) and fallback data are
   defined in `PRODDIGI_CMS` in `index.html` and `CURATED_PORTFOLIO` in
   `server.ts`.
@@ -95,72 +90,94 @@ corepack pnpm lint     # Type-check with tsc --noEmit
 corepack pnpm start    # Start the production Express server (Node 22+)
 ```
 
-## Deploy to Vercel
+## Deploy to GitHub Pages
 
-The repository is already configured for Vercel in `vercel.json`:
+GitHub Pages only serves static files, so the site is deployed from the Vite
+build output (`dist/`), typically with a GitHub Actions workflow
+(**Settings → Pages → Source: GitHub Actions**) that runs `pnpm run build` and
+publishes `dist/` on pushes to `main`. Set the custom domain
+(`proddigi.xarop.dev`) under **Settings → Pages**.
 
-- **Framework preset:** Vite
-- **Build command:** `pnpm run build`
-- **Output directory:** `dist`
-- **Production branch:** `main`
-- **API functions:** `api/vimeo/portfolio.ts` and `api/vimeo/showreel.ts`
+### Custom domain and DNS
 
-For a new Vercel project, import `proddigi/proddigi` from GitHub and use the
-repository root as the project root. Vercel detects `pnpm-lock.yaml` and the
-`packageManager` version from `package.json`; pushes to `main` deploy to
-production automatically.
+During development, `proddigi.xarop.dev` is served from GitHub Pages through
+DNS records on the `xarop.dev` zone:
 
-### Vercel environment variables
-
-Configure these under **Project Settings → Environment Variables**. Add the
-Microsoft 365 values to Production and Preview as appropriate:
-
-| Variable | Required | Purpose |
+| Host | Type | Value |
 | --- | --- | --- |
-| `VIMEO_ACCESS_TOKEN` | No | Server-side Vimeo API access token |
-| `VIMEO_SHOWCASE_ID` | No | Optional Vimeo showcase/album ID used with the token |
-| `MS_TENANT_ID` | Yes for contact email | Microsoft Entra tenant ID |
-| `MS_CLIENT_ID` | Yes for contact email | Entra app registration's application/client ID |
-| `MS_CLIENT_SECRET` | Yes for contact email | Entra app secret; store only as a Vercel secret |
-| `CONTACT_FROM_EMAIL` | Yes for contact email | Licensed Exchange Online mailbox authorized to send |
-| `CONTACT_TO_EMAIL` | No | Destination inbox; defaults to `proddigifilms@gmail.com` |
+| `proddigi` | `CNAME` | `xarop.github.io.` |
+| `_github-pages-challenge-xarop` | `TXT` | GitHub Pages domain verification value |
 
-Do not add secrets to the frontend, Git, or this README. Without these
-Microsoft 365 variables, the contact endpoint reports that delivery is not
-configured and the form opens a prefilled `mailto:` draft instead. The public
-Vimeo channel fallback remains available without the Vimeo variables.
+Check the CNAME with `nslookup -type=CNAME proddigi.xarop.dev`.
 
-### Configure Microsoft 365 mail delivery
+**Switching to the final domain `proddigi.com`:** the domain currently serves a
+separate website. When the client approves the go-live, change the DNS of
+`proddigi.com` (at its DNS provider/registrar) so it points to this repository's
+GitHub Pages site. **Only the website records change** (`@` and `www`). Email
+(`MX`, `SPF`, `DKIM`, `DMARC`, autodiscover) and every other record of the
+domain stay exactly as they are. This replaces the old website, so agree the
+date with the client first, and note the current records before changing them
+(for rollback).
 
-Ask the client's Microsoft 365 administrator to:
+1. **Verify the domain in GitHub first** (prevents domain takeover): in the
+   GitHub account/organization **Settings → Pages → Add a domain**, enter
+   `proddigi.com` and create the `_github-pages-challenge-<account>` `TXT` record
+   GitHub shows, then click **Verify**.
+2. **Lower the TTL** of the existing `proddigi.com` records (for example to 300
+   seconds) a day before the switch, so the change propagates quickly.
+3. **Replace the existing apex records** (`@`) with the GitHub Pages addresses.
+   Remove any old `A`, `AAAA` or `CNAME` records on `@` that point to the old
+   host:
 
-1. Confirm the sender address (for example, `hola@proddigi.com`) is an active
-   Exchange Online mailbox.
-2. Register a single-tenant application in Microsoft Entra ID.
-3. Add the Microsoft Graph **Application** permission `Mail.Send` and grant
-   tenant-wide admin consent. The contact endpoint uses the client-credentials
-   flow and sends through `/users/{CONTACT_FROM_EMAIL}/sendMail`.
-4. Restrict the application's mailbox access to the sender mailbox using
-   Exchange Online Application RBAC (or the tenant's approved equivalent).
-5. Create a client secret and enter the tenant ID, client ID, secret, and
-   sender mailbox directly in the Vercel environment settings. Never send the
-   secret through chat, email, or commit it to Git.
+   | Host | Type | Value |
+   | --- | --- | --- |
+   | `@` | `A` | `185.199.108.153` |
+   | `@` | `A` | `185.199.109.153` |
+   | `@` | `A` | `185.199.110.153` |
+   | `@` | `A` | `185.199.111.153` |
+   | `@` | `AAAA` | `2606:50c0:8000::153` |
+   | `@` | `AAAA` | `2606:50c0:8001::153` |
+   | `@` | `AAAA` | `2606:50c0:8002::153` |
+   | `@` | `AAAA` | `2606:50c0:8003::153` |
+   | `www` | `CNAME` | `xarop.github.io.` |
 
-The form submits to `POST /api/contact`. The server validates the visitor's
-name, email, project type, and message, then sets the visitor's email as the
-message's `Reply-To`. It only displays the success message after Microsoft
-Graph accepts the message. If Microsoft 365 is not configured, it opens a
-prefilled `mailto:` draft to `proddigifilms@gmail.com`; the visitor must send
-the draft manually. The submitted email is included in the body because a
-`mailto:` draft cannot reliably set `Reply-To`. Set `CONTACT_TO_EMAIL` to
-another address in Vercel if the default Gmail inbox should change.
+   Confirm these against the
+   [GitHub Pages documentation](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
+   before applying them, as they can change. Leave all other records
+   (`MX`, `TXT`/SPF/DKIM/DMARC, `CNAME` for autodiscover, subdomains, etc.)
+   untouched, so email and other services keep working.
+4. In the repository, set the custom domain to `proddigi.com` under
+   **Settings → Pages** (and update the `CNAME` file). Wait for the DNS check
+   to pass, then enable **Enforce HTTPS** (the certificate can take a while).
+5. Check with `nslookup proddigi.com` and `nslookup -type=CNAME www.proddigi.com`.
+6. Switch the sitemap, canonical URLs, `robots.txt`, `humans.txt` and this
+   README from `proddigi.xarop.dev` to `proddigi.com`, and make
+   `proddigi.xarop.dev` redirect or stop being indexed.
+7. Restore the TTL to its normal value once everything works.
+
+> **Pending:** the Pages workflow, a `CNAME` file and the `404.html` fallback
+> are not yet in the repository.
+
+### Server-side features on static hosting
+
+The Express server (`server.ts`) and `api/` functions do not run on GitHub
+Pages. That affects:
+
+- `/api/vimeo/portfolio` and `/api/vimeo/showreel` — the site must use fallback
+  data, or the endpoints must be hosted elsewhere (any Node host or serverless
+  provider) and called from the frontend.
+- `POST /api/contact` (Microsoft 365 delivery) — needs a backend with the
+  `MS_TENANT_ID`, `MS_CLIENT_ID`, `MS_CLIENT_SECRET` and `CONTACT_FROM_EMAIL`
+  secrets. Never put these in the frontend or in Git. Without a backend, the
+  form falls back to a prefilled `mailto:` draft to `proddigifilms@gmail.com`.
+- `VIMEO_ACCESS_TOKEN` must stay server-side; do not use it in the static build.
 
 ## Verification
 
 After a deployment, check the website and both JSON endpoints:
 
 ```text
-https://proddigi.vercel.app/
+https://proddigi.xarop.dev/
 https://proddigi.xarop.dev/portafoli
 https://proddigi.xarop.dev/serveis
 https://proddigi.xarop.dev/estudi
@@ -168,16 +185,16 @@ https://proddigi.xarop.dev/contacte
 https://proddigi.xarop.dev/sitemap.xml
 https://proddigi.xarop.dev/robots.txt
 https://proddigi.xarop.dev/humans.txt
-https://proddigi.vercel.app/api/vimeo/portfolio
-https://proddigi.vercel.app/api/vimeo/showreel
+https://proddigi.xarop.dev/api/vimeo/portfolio
+https://proddigi.xarop.dev/api/vimeo/showreel
 ```
 
 ## Repository map
 
 - `index.html` — Website, styles, localized content, and client-side behavior
 - `server.ts` — Express development/standalone server and Vimeo data layer
-- `api/vimeo/` — Vercel serverless API functions
-- `vercel.json` — Vercel framework, build, and output configuration
+- `api/vimeo/` — Legacy Vercel serverless functions (not used on GitHub Pages)
+- `vercel.json` — Legacy Vercel configuration (remove once migration is done)
 - `public/images/` — Portfolio and studio imagery
 - `DESIGN.md` — Visual system and layout guidelines
 - `AGENTS.md` — Architecture and engineering constraints
