@@ -16,6 +16,7 @@ This document defines the strict architectural constraints for maintaining and e
    - The blinking crimson `REC` indicator (`#contact`) is the sole intentional status pulse in the UI.
 4. **Multilingual Consistency (`en` / `es` / `fr`)**
    - Every visible string and accessibility label must be defined across `en`, `es`, and `fr` in `PRODDIGI_CMS.i18n`.
+   - Each language has its own URLs (`PRODDIGI_CMS.routes`: `/`, `/es/…`, `/fr/…` with translated slugs). `scripts/prerender.mjs` (run by `npm run build`) generates one static page per language and section with `lang`, title, description, canonical, `hreflang` and translated copy, plus `404.html` and the multilingual `sitemap.xml`. Mark any new translatable element with `data-i18n` / `data-i18n-aria` / `data-i18n-alt` so both the client and the prerender pick it up; `data-i18n` elements must contain text only. Use root-absolute asset paths (`/images/…`).
    - Changing language must immediately re-render static `[data-i18n]` elements, services, project-type options, form placeholders, and accessibility labels (`[data-i18n-aria]`, `[data-i18n-alt]`).
 5. **Vimeo API & Server Architecture (`server.ts`)**
    - Keep Vimeo access tokens strictly server-side (`process.env.VIMEO_ACCESS_TOKEN`). Never expose secrets or render API-key input forms in the UI.
@@ -38,3 +39,4 @@ Before completing any change, run:
 - `npm run build` (`vite build`)
 - `npm run lint` (`tsc --noEmit`)
 - Verify `/api/vimeo/portfolio` and `/api/vimeo/showreel` return valid JSON.
+- Check that `dist/` contains the 15 localized pages (`prerender: 15 pages + 404.html + sitemap.xml`).

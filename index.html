@@ -9,6 +9,10 @@
       content="Proddigi is a Barcelona-based production company creating audiovisual content for corporate and marketing communications."
     />
     <link rel="canonical" href="https://proddigi.xarop.dev/" />
+    <link rel="alternate" hreflang="en" href="https://proddigi.xarop.dev/" />
+    <link rel="alternate" hreflang="es" href="https://proddigi.xarop.dev/es/" />
+    <link rel="alternate" hreflang="fr" href="https://proddigi.xarop.dev/fr/" />
+    <link rel="alternate" hreflang="x-default" href="https://proddigi.xarop.dev/" />
     <link rel="icon" type="image/svg+xml" href="/images/brand/pd-icon-outline.svg" />
     <link rel="apple-touch-icon" href="/images/brand/pd-icon-outline.png" />
     <meta name="theme-color" content="#0a0a0b" />
@@ -18,24 +22,9 @@
       content="Proddigi is a Barcelona-based production company creating audiovisual content for corporate and marketing communications."
     />
     <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
     <meta property="og:url" content="https://proddigi.xarop.dev/" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script>
-      document.addEventListener(
-        "error",
-        function (e) {
-          var el = e.target;
-          if (!el || el.tagName !== "IMG") return;
-          var attr = el.getAttribute("src") || "";
-          if (!el.dataset.publicFallback && attr.indexOf("./images/") === 0) {
-            el.dataset.publicFallback = "1";
-            window.__PRODDIGI_USE_PUBLIC_IMAGES__ = true;
-            el.src = "./public" + attr.slice(1);
-          }
-        },
-        true
-      );
-    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <!-- Roboto Condensed is only the free web fallback for Helvetica Neue LT Pro Condensed (brand typeface). -->
@@ -1259,10 +1248,10 @@
         </a>
 
         <nav aria-label="Main navigation" data-i18n-aria="a11y.mainNav" id="desktop-nav">
-          <a href="/reel" data-section="reel" data-i18n="nav.reel">Reel</a>
-          <a href="/what-we-do" data-section="what-we-do" data-i18n="nav.whatWeDo">What we do</a>
-          <a href="/about" data-section="about" data-i18n="nav.about">About</a>
-          <a href="/contact" data-section="contact" data-i18n="nav.contact">Contact</a>
+          <a href="/reel/" data-section="reel" data-i18n="nav.reel">Reel</a>
+          <a href="/what-we-do/" data-section="what-we-do" data-i18n="nav.whatWeDo">What we do</a>
+          <a href="/about/" data-section="about" data-i18n="nav.about">About</a>
+          <a href="/contact/" data-section="contact" data-i18n="nav.contact">Contact</a>
         </nav>
 
         <div class="header-controls">
@@ -1278,6 +1267,7 @@
             type="button"
             class="theme-switch"
             data-theme-toggle
+            data-i18n-aria="a11y.themeToggle"
             role="switch"
             aria-checked="false"
             aria-label="Toggle dark or light theme"
@@ -1293,6 +1283,7 @@
           aria-expanded="false"
           aria-controls="mobile-drawer"
           aria-label="Open menu"
+          data-i18n-aria="a11y.openMenu"
         >
           <span class="hamburger-lines" aria-hidden="true">
             <span></span>
@@ -1305,10 +1296,10 @@
     <!-- MOBILE FULLSCREEN HAMBURGER DRAWER -->
     <div id="mobile-drawer" class="mobile-drawer" hidden>
       <nav aria-label="Mobile navigation" data-i18n-aria="a11y.mobileNav" id="mobile-nav">
-        <a href="/reel" data-section="reel" data-i18n="nav.reel">Reel</a>
-        <a href="/what-we-do" data-section="what-we-do" data-i18n="nav.whatWeDo">What we do</a>
-        <a href="/about" data-section="about" data-i18n="nav.about">About</a>
-        <a href="/contact" data-section="contact" data-i18n="nav.contact">Contact</a>
+        <a href="/reel/" data-section="reel" data-i18n="nav.reel">Reel</a>
+        <a href="/what-we-do/" data-section="what-we-do" data-i18n="nav.whatWeDo">What we do</a>
+        <a href="/about/" data-section="about" data-i18n="nav.about">About</a>
+        <a href="/contact/" data-section="contact" data-i18n="nav.contact">Contact</a>
       </nav>
 
       <div class="mobile-drawer-footer">
@@ -1324,6 +1315,7 @@
           type="button"
           class="theme-switch"
           data-theme-toggle
+          data-i18n-aria="a11y.themeToggle"
           role="switch"
           aria-checked="false"
           aria-label="Toggle dark or light theme"
@@ -1341,7 +1333,7 @@
             <img
               id="hero-poster"
               class="hero-poster"
-              src="./images/hero_showreel_frame.jpg"
+              src="/images/hero_showreel_frame.jpg"
               alt="Camera operator filming at dusk with Barcelona in the background"
               data-i18n-alt="intro.posterAlt"
               referrerpolicy="no-referrer"
@@ -1366,7 +1358,7 @@
               </div>
 
               <div class="hero-actions">
-                <a href="/reel" class="reel-trigger" data-section="reel" data-play-reel>
+                <a href="/reel/" class="reel-trigger" data-section="reel" data-play-reel>
                   <span class="play-triangle" aria-hidden="true">&#9654;</span>
                   <span data-i18n="reel.cta">Watch the reel</span>
                 </a>
@@ -1543,10 +1535,10 @@
             <a href="https://xarop.com" target="_blank" rel="noopener noreferrer">xarop.com</a>
           </span>
           <nav class="footer-links" aria-label="Footer navigation" data-i18n-aria="a11y.footerNav">
-            <a href="/reel" data-section="reel" data-i18n="nav.reel">Reel</a>
-            <a href="/what-we-do" data-section="what-we-do" data-i18n="nav.whatWeDo">What we do</a>
-            <a href="/about" data-section="about" data-i18n="nav.about">About</a>
-            <a href="/contact" data-section="contact" data-i18n="nav.contact">Contact</a>
+            <a href="/reel/" data-section="reel" data-i18n="nav.reel">Reel</a>
+            <a href="/what-we-do/" data-section="what-we-do" data-i18n="nav.whatWeDo">What we do</a>
+            <a href="/about/" data-section="about" data-i18n="nav.about">About</a>
+            <a href="/contact/" data-section="contact" data-i18n="nav.contact">Contact</a>
           </nav>
         </div>
       </div>
@@ -1565,11 +1557,21 @@
           domain: "proddigi.com",
           email: "info@proddigi.com",
           city: "Barcelona",
-          foundedYear: 2002
+          foundedYear: 2002,
+          siteOrigin: "https://proddigi.xarop.dev"
         },
 
         languages: ["en", "es", "fr"],
         defaultLang: "en",
+        locales: { en: "en_GB", es: "es_ES", fr: "fr_FR" },
+
+        /* Localized URLs (SEO). English at the root; scripts/prerender.mjs writes
+           one static page per language and section from this table. */
+        routes: {
+          en: { intro: "/", reel: "/reel/", "what-we-do": "/what-we-do/", about: "/about/", contact: "/contact/" },
+          es: { intro: "/es/", reel: "/es/reel/", "what-we-do": "/es/que-hacemos/", about: "/es/nosotros/", contact: "/es/contacto/" },
+          fr: { intro: "/fr/", reel: "/fr/reel/", "what-we-do": "/fr/notre-metier/", about: "/fr/a-propos/", contact: "/fr/contact/" }
+        },
 
         i18n: {
           en: {
@@ -1949,24 +1951,31 @@
        * APPLICATION STATE & CONTROLLER
        * ========================================================================
        */
-      const SECTION_ROUTES = Object.freeze({
-        intro: "/",
-        reel: "/reel",
-        "what-we-do": "/what-we-do",
-        about: "/about",
-        contact: "/contact"
-      });
-      const SEO_ORIGIN = "https://proddigi.xarop.dev";
+      const ROUTES = PRODDIGI_CMS.routes;
+      const SEO_ORIGIN = PRODDIGI_CMS.meta.siteOrigin;
 
-      function getSectionForPath(pathname) {
-        const normalizedPath = pathname.replace(/\/+$/, "") || "/";
-        return Object.keys(SECTION_ROUTES).find((sectionId) => SECTION_ROUTES[sectionId] === normalizedPath) || "intro";
+      // "/es/que-hacemos" | "/es/que-hacemos/" | "/es/que-hacemos/index.html" → { lang: "es", section: "what-we-do" }
+      function parseRoute(pathname) {
+        const normalized = `${pathname.replace(/index\.html$/, "").replace(/\/+$/, "")}/`;
+        for (const lang of PRODDIGI_CMS.languages) {
+          for (const [section, route] of Object.entries(ROUTES[lang])) {
+            if (route === normalized) return { lang, section, matched: true };
+          }
+        }
+        const prefixLang = PRODDIGI_CMS.languages.find((lang) => lang !== "en" && normalized.startsWith(`/${lang}/`));
+        return { lang: prefixLang || PRODDIGI_CMS.defaultLang, section: "intro", matched: false };
       }
 
+      function getRoute(section, lang = state.lang) {
+        return ROUTES[lang][section] || ROUTES[lang].intro;
+      }
+
+      const initialRoute = parseRoute(window.location.pathname);
+
       const state = {
-        lang: PRODDIGI_CMS.defaultLang,
+        lang: initialRoute.lang,
         theme: "dark",
-        activeSection: getSectionForPath(window.location.pathname),
+        activeSection: initialRoute.section,
         isProgrammaticScroll: false,
         scrollTimer: null
       };
@@ -1990,7 +1999,7 @@
 
       function updateSeoMetadata(sectionId = state.activeSection) {
         const page = getT().seo[sectionId] || getT().seo.intro;
-        const canonicalUrl = `${SEO_ORIGIN}${SECTION_ROUTES[sectionId] || SECTION_ROUTES.intro}`;
+        const canonicalUrl = `${SEO_ORIGIN}${getRoute(sectionId)}`;
 
         document.title = page.title;
         document.querySelector('meta[name="description"]').content = page.description;
@@ -1998,6 +2007,18 @@
         document.querySelector('meta[property="og:description"]').content = page.description;
         document.querySelector('meta[property="og:url"]').content = canonicalUrl;
         document.querySelector('link[rel="canonical"]').href = canonicalUrl;
+        document.querySelector('meta[property="og:locale"]').content = PRODDIGI_CMS.locales[state.lang];
+        document.querySelectorAll('link[rel="alternate"][hreflang]').forEach((link) => {
+          const hreflang = link.getAttribute("hreflang");
+          const lang = hreflang === "x-default" ? PRODDIGI_CMS.defaultLang : hreflang;
+          link.href = `${SEO_ORIGIN}${getRoute(sectionId, lang)}`;
+        });
+      }
+
+      function updateNavHrefs() {
+        document.querySelectorAll("a[data-section]").forEach((anchor) => {
+          anchor.setAttribute("href", getRoute(anchor.getAttribute("data-section")));
+        });
       }
 
       /* ------------------------------------------------------------------------
@@ -2045,7 +2066,7 @@
 
       async function loadShowreelData() {
         try {
-          const res = await fetch("./api/vimeo/showreel");
+          const res = await fetch("/api/vimeo/showreel");
           if (!res.ok) return;
           const reel = await res.json();
           if (reel.vimeoId) PRODDIGI_CMS.showreel.vimeoId = String(reel.vimeoId);
@@ -2119,10 +2140,21 @@
         return path.split(".").reduce((acc, part) => (acc ? acc[part] : undefined), obj);
       }
 
-      function applyLanguage(lang) {
+      // urlMode: "push" (language switch), "replace" (initial redirect) or null (URL already correct)
+      function applyLanguage(lang, urlMode = null) {
         if (!PRODDIGI_CMS.i18n[lang]) return;
         state.lang = lang;
         htmlEl.setAttribute("lang", lang);
+
+        const route = getRoute(state.activeSection);
+        if (urlMode && window.location.pathname !== route) {
+          window.history[urlMode === "push" ? "pushState" : "replaceState"](
+            { sectionId: state.activeSection },
+            "",
+            route + window.location.search + window.location.hash
+          );
+        }
+        updateNavHrefs();
 
         const t = getT();
         updateSeoMetadata(state.activeSection);
@@ -2191,11 +2223,18 @@
 
         langButtons.forEach((btn) => {
           btn.addEventListener("click", () => {
-            applyLanguage(btn.getAttribute("data-lang"));
+            applyLanguage(btn.getAttribute("data-lang"), "push");
           });
         });
 
-        applyLanguage(saved || detectBrowserLanguage());
+        // The URL decides the language. Only the bare English home ("/") adapts to
+        // the visitor's saved choice or browser language (crawlers keep English).
+        const isBareHome = initialRoute.matched && initialRoute.lang === "en" && initialRoute.section === "intro";
+        if (isBareHome) {
+          applyLanguage(saved || detectBrowserLanguage(), "replace");
+        } else {
+          applyLanguage(initialRoute.lang);
+        }
       }
 
       /* ------------------------------------------------------------------------
@@ -2286,8 +2325,8 @@
         const setActiveLink = (id, replacePath = false) => {
           state.activeSection = id;
           updateSeoMetadata(id);
-          const route = SECTION_ROUTES[id];
-          if (replacePath && route && window.location.pathname !== route) {
+          const route = getRoute(id);
+          if (replacePath && window.location.pathname !== route) {
             window.history.replaceState(window.history.state, "", route + window.location.search);
           }
           navLinks.forEach((link) => {
@@ -2378,8 +2417,8 @@
 
         const navigateToSection = (sectionId, pushHistory = true) => {
           const target = document.getElementById(sectionId);
-          const route = SECTION_ROUTES[sectionId];
-          if (!target || !route) return;
+          if (!target || !ROUTES.en[sectionId]) return;
+          const route = getRoute(sectionId);
 
           if (pushHistory && window.location.pathname !== route) {
             window.history.pushState({ sectionId }, "", route + window.location.search);
@@ -2401,14 +2440,16 @@
         document.querySelectorAll("a[data-section]").forEach((anchor) => {
           anchor.addEventListener("click", (event) => {
             const sectionId = anchor.getAttribute("data-section");
-            if (!sectionId || !SECTION_ROUTES[sectionId]) return;
+            if (!sectionId || !ROUTES.en[sectionId]) return;
             event.preventDefault();
             navigateToSection(sectionId);
           });
         });
 
         window.addEventListener("popstate", () => {
-          navigateToSection(getSectionForPath(window.location.pathname), false);
+          const route = parseRoute(window.location.pathname);
+          if (route.lang !== state.lang) applyLanguage(route.lang);
+          navigateToSection(route.section, false);
         });
 
         if ("onscrollend" in window) {
@@ -2544,18 +2585,6 @@
       /* ------------------------------------------------------------------------
          BOOT
          ------------------------------------------------------------------------ */
-      function sweepBrokenImages() {
-        document.querySelectorAll("img").forEach((img) => {
-          const attr = img.getAttribute("src") || "";
-          if (img.complete && img.naturalWidth === 0 && !img.dataset.publicFallback && attr.startsWith("./images/")) {
-            img.dataset.publicFallback = "1";
-            window.__PRODDIGI_USE_PUBLIC_IMAGES__ = true;
-            img.src = `./public${attr.slice(1)}`;
-          }
-        });
-      }
-
-      sweepBrokenImages();
       initTheme();
       const alignActiveRoute = initNavigationAndTransitions();
       initLanguage();

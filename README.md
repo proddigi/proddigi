@@ -22,19 +22,27 @@ and credits **Proddigi Films, S.L.** and [xarop.com](https://xarop.com).
 
 ## Section URLs and search indexing
 
-The main navigation provides direct URLs for each section:
+Each section has its own URL per language (English at the root, Spanish and
+French with a prefix and translated slugs):
 
-| Section | URL |
-| --- | --- |
-| Home | `https://proddigi.xarop.dev/` |
-| Reel | `https://proddigi.xarop.dev/reel` |
-| What we do | `https://proddigi.xarop.dev/what-we-do` |
-| About | `https://proddigi.xarop.dev/about` |
-| Contact | `https://proddigi.xarop.dev/contact` |
+| Section | EN | ES | FR |
+| --- | --- | --- | --- |
+| Home | `/` | `/es/` | `/fr/` |
+| Reel | `/reel/` | `/es/reel/` | `/fr/reel/` |
+| What we do | `/what-we-do/` | `/es/que-hacemos/` | `/fr/notre-metier/` |
+| About | `/about/` | `/es/nosotros/` | `/fr/a-propos/` |
+| Contact | `/contact/` | `/es/contacto/` | `/fr/contact/` |
 
-GitHub Pages must serve the single-page site for these paths (for example with a `404.html` copy of `index.html`), which scrolls to the
-requested section and updates its page metadata and canonical URL. The sitemap
-is available at `https://proddigi.xarop.dev/sitemap.xml`, and
+The table lives in `PRODDIGI_CMS.routes` (`index.html`). After `vite build`,
+`scripts/prerender.mjs` writes a static page for every language and section
+(e.g. `dist/es/que-hacemos/index.html`) with its own `<html lang>`, title,
+description, canonical URL, `hreflang` alternates, `og:locale` and translated
+copy, plus `dist/404.html` (`noindex`) and a multilingual
+`dist/sitemap.xml` with `xhtml:link` alternates. Every URL therefore returns a
+real 200 page on GitHub Pages. In the browser, the URL decides the language;
+only the bare English home (`/`) switches to the visitor's saved or browser
+language. The language switcher moves to the equivalent URL in the other
+language. The sitemap is available at `https://proddigi.xarop.dev/sitemap.xml`, and
 `https://proddigi.xarop.dev/robots.txt` points crawlers to it.
 `https://proddigi.xarop.dev/humans.txt` credits development to Xarop.com in
 Barcelona.
@@ -158,8 +166,8 @@ date with the client first, and note the current records before changing them
    `proddigi.xarop.dev` redirect or stop being indexed.
 7. Restore the TTL to its normal value once everything works.
 
-> **Pending:** the Pages workflow, a `CNAME` file and the `404.html` fallback
-> are not yet in the repository.
+> The Pages workflow, the `CNAME` file and the prerendered `404.html` are in
+> the repository.
 
 ### Server-side features on static hosting
 
@@ -181,10 +189,10 @@ After a deployment, check the website and both JSON endpoints:
 
 ```text
 https://proddigi.xarop.dev/
-https://proddigi.xarop.dev/reel
-https://proddigi.xarop.dev/what-we-do
-https://proddigi.xarop.dev/about
-https://proddigi.xarop.dev/contact
+https://proddigi.xarop.dev/reel/
+https://proddigi.xarop.dev/es/que-hacemos/
+https://proddigi.xarop.dev/fr/a-propos/
+https://proddigi.xarop.dev/contact/
 https://proddigi.xarop.dev/sitemap.xml
 https://proddigi.xarop.dev/robots.txt
 https://proddigi.xarop.dev/humans.txt
