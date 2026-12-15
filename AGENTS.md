@@ -6,9 +6,9 @@ This document defines the strict architectural constraints for maintaining and e
 
 1. **No CSS Utility Frameworks in `index.html`**
    - Do **not** introduce Tailwind CSS, Bootstrap, or utility-class frameworks into `index.html`.
-   - Write clean semantic HTML5 (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<figure>`, `<figcaption>`, `<dialog>`, `<footer>`) and Vanilla CSS using CSS Custom Properties and native CSS nesting.
+   - Write clean semantic HTML5 (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<figure>`, `<figcaption>`, `<hgroup>`, `<footer>`) and Vanilla CSS using CSS Custom Properties and native CSS nesting.
 2. **Straight-Edge Cinema Geometry**
-   - Maintain `border-radius: 0` across all frames, thumbnails, cards, inputs, buttons, and `<dialog>` modals.
+   - Maintain `border-radius: 0` across all frames, thumbnails, cards, inputs, buttons, and the embedded reel player.
 3. **Theme & Icon Restraint**
    - Default to Dark Mode (`html[data-theme="dark"]`) and support Light Mode (`html[data-theme="light"]`).
    - Keep the theme toggle minimal with no text labels and no sun/moon icons.
@@ -16,11 +16,11 @@ This document defines the strict architectural constraints for maintaining and e
    - The blinking crimson `REC` indicator (`#contact`) is the sole intentional status pulse in the UI.
 4. **Multilingual Consistency (`en` / `es` / `fr`)**
    - Every visible string and accessibility label must be defined across `en`, `es`, and `fr` in `PRODDIGI_CMS.i18n`.
-   - Changing language must immediately re-render static `[data-i18n]` elements, services, project-type options, form placeholders, and subsequent `<dialog>` opens.
+   - Changing language must immediately re-render static `[data-i18n]` elements, services, project-type options, form placeholders, and accessibility labels (`[data-i18n-aria]`, `[data-i18n-alt]`).
 5. **Vimeo API & Server Architecture (`server.ts`)**
    - Keep Vimeo access tokens strictly server-side (`process.env.VIMEO_ACCESS_TOKEN`). Never expose secrets or render API-key input forms in the UI.
    - Keep `server.ts` compatible with both `tsx server.ts` and Node 22 native TypeScript execution (`node server.ts`) by avoiding non-erasable TypeScript syntax such as `enum` or constructor parameter properties.
-   - Always clear the Vimeo `<iframe>` inside `#vimeo-modal` on close/Escape so audio stops immediately.
+   - The showreel is embedded inline in `#reel` (`#reel-iframe`, lazy-loaded, `dnt=1`) — client request: no modal/lightbox. Its Vimeo ID comes from `/api/vimeo/showreel` with `PRODDIGI_CMS.showreel` as fallback.
 6. **Scrollspy & Motion Performance**
    - Only animate compositor properties (`opacity`, `transform`).
    - Respect `@media (prefers-reduced-motion: reduce)`.

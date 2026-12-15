@@ -133,7 +133,6 @@
         --border: rgba(255, 255, 255, 0.12);
         --border-strong: rgba(255, 255, 255, 0.28);
         --header-bg: rgba(10, 10, 11, 0.84);
-        --dialog-backdrop: rgba(4, 4, 5, 0.9);
         /* Lighter tint of the brand blue for legible text on dark backgrounds */
         --brand: #6b95e0;
         --logo: #f4f4f5;
@@ -151,7 +150,6 @@
         --border: rgba(0, 0, 0, 0.1);
         --border-strong: rgba(0, 0, 0, 0.26);
         --header-bg: rgba(250, 250, 250, 0.86);
-        --dialog-backdrop: rgba(17, 17, 19, 0.8);
         --brand: var(--brand-blue);
         --logo: var(--brand-blue);
         --accent: #c81e2b;
@@ -814,33 +812,20 @@
         align-items: end;
       }
 
-      .reel-poster {
+      /* Inline Vimeo player (no modal) */
+      .reel-player {
         position: relative;
-        display: block;
         width: 100%;
         aspect-ratio: 16 / 9;
-        overflow: hidden;
-        background-color: var(--surface);
+        background-color: #000000;
         border: 1px solid var(--border);
-        text-align: left;
 
-        & img {
+        & iframe {
+          position: absolute;
+          inset: 0;
           width: 100%;
           height: 100%;
-          object-fit: cover;
-          transform: scale(1.04);
-          transition: transform var(--duration-media) var(--ease-out);
-        }
-
-        &:hover img,
-        &:focus-visible img {
-          transform: scale(1);
-        }
-
-        & .reel-trigger {
-          position: absolute;
-          left: clamp(1rem, 2.5vw, 1.75rem);
-          bottom: clamp(1rem, 2.5vw, 1.75rem);
+          border: 0;
         }
       }
 
@@ -1150,82 +1135,6 @@
       }
 
       /* ==========================================================================
-         VIMEO CINEMA LIGHTBOX (<dialog>) — Straight Sharp Edges
-         ========================================================================== */
-      dialog#vimeo-modal {
-        width: min(1080px, calc(100vw - 2rem));
-        max-width: 100%;
-        max-height: calc(100dvh - 2rem);
-        margin: auto;
-        padding: 0;
-        border: 1px solid var(--border-strong);
-        background-color: var(--surface);
-        color: var(--text);
-        overflow: auto;
-
-        &::backdrop {
-          background-color: var(--dialog-backdrop);
-          backdrop-filter: blur(8px);
-          -webkit-backdrop-filter: blur(8px);
-        }
-
-        & .modal-topbar {
-          position: sticky;
-          top: 0;
-          z-index: 2;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 1rem;
-          padding: 0.9rem 1.25rem;
-          background-color: var(--surface);
-          border-bottom: 1px solid var(--border);
-
-          & .modal-title {
-            font-size: var(--text-xs);
-            color: var(--text-muted);
-            font-variant-numeric: tabular-nums;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-          }
-
-          & .modal-close {
-            min-height: 40px;
-            padding: 0.4rem 0.85rem;
-            border: 1px solid var(--border);
-            font-size: var(--text-xs);
-            text-transform: uppercase;
-            letter-spacing: var(--tracking-title);
-            white-space: nowrap;
-            flex-shrink: 0;
-            transition: border-color var(--duration-fast) var(--ease-out),
-              background-color var(--duration-fast) var(--ease-out);
-
-            &:hover {
-              border-color: var(--border-strong);
-              background-color: var(--surface-hover);
-            }
-          }
-        }
-
-        & .modal-player {
-          position: relative;
-          width: 100%;
-          aspect-ratio: 16 / 9;
-          background-color: #000000;
-
-          & iframe {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            border: 0;
-          }
-        }
-      }
-
-      /* ==========================================================================
          RESPONSIVE BREAKPOINTS & MOBILE UX
          ========================================================================== */
       @media (max-width: 1024px) {
@@ -1262,12 +1171,6 @@
 
         .hero-stage {
           min-height: clamp(440px, 68svh, 620px);
-        }
-
-        dialog#vimeo-modal {
-          width: 100vw;
-          max-height: 100dvh;
-          border: none;
         }
       }
 
@@ -1315,8 +1218,7 @@
         .hero-aside,
         .hero-actions,
         main > section,
-        .reveal-item,
-        .reel-poster img {
+        .reveal-item {
           opacity: 1;
           transform: none;
           animation: none;
@@ -1459,10 +1361,10 @@
               </div>
 
               <div class="hero-actions">
-                <button type="button" class="reel-trigger" data-open-showreel>
+                <a href="/reel" class="reel-trigger" data-section="reel" data-play-reel>
                   <span class="play-triangle" aria-hidden="true">&#9654;</span>
                   <span data-i18n="reel.cta">Watch the reel</span>
-                </button>
+                </a>
                 <span class="reel-meta" data-reel-meta>PRODDIGI REEL · 02:47</span>
               </div>
             </div>
@@ -1495,18 +1397,16 @@
           </div>
 
           <div class="reel-split">
-            <button type="button" class="reel-poster" data-open-showreel aria-label="Watch the reel" data-i18n-aria="reel.cta">
-              <img
-                src="./images/vimeo/106273274.jpg"
-                alt=""
+            <div class="reel-player">
+              <iframe
+                id="reel-iframe"
+                src="https://player.vimeo.com/video/106273274?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1"
+                title="Proddigi Reel"
                 loading="lazy"
-                referrerpolicy="no-referrer"
-              />
-              <span class="reel-trigger" aria-hidden="true">
-                <span class="play-triangle">&#9654;</span>
-                <span data-reel-meta>PRODDIGI REEL · 02:47</span>
-              </span>
-            </button>
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write"
+                allowfullscreen
+              ></iframe>
+            </div>
 
             <div class="reel-notes prose">
               <p data-i18n="reel.confidential">
@@ -1644,16 +1544,6 @@
       </div>
     </footer>
 
-    <!-- VIMEO CINEMA LIGHTBOX (<dialog>) -->
-    <dialog id="vimeo-modal" aria-labelledby="modal-title">
-      <div class="modal-topbar">
-        <h3 class="modal-title" id="modal-title"></h3>
-        <button type="button" id="modal-close" class="modal-close" data-i18n="modal.close">Close [ESC]</button>
-      </div>
-
-      <div class="modal-player" id="modal-player"></div>
-    </dialog>
-
     <script>
       /**
        * ========================================================================
@@ -1765,9 +1655,6 @@
                 errorSend: "We couldn't send your inquiry. Please try again later."
               }
             },
-            modal: {
-              close: "Close [ESC]"
-            },
             footer: {
               copy: "© {year} Proddigi Films, S.L. · Barcelona",
               developedBy: "Developed in Barcelona by",
@@ -1866,9 +1753,6 @@
                 errorSend: "No se pudo enviar la consulta. Inténtalo de nuevo más tarde."
               }
             },
-            modal: {
-              close: "Cerrar [ESC]"
-            },
             footer: {
               copy: "© {year} Proddigi Films, S.L. · Barcelona",
               developedBy: "Desarrollado en Barcelona por",
@@ -1966,9 +1850,6 @@
                 mailtoFallback: "Un brouillon va s’ouvrir dans votre messagerie, si elle est configurée. Vérifiez-le puis cliquez sur Envoyer.",
                 errorSend: "Impossible d’envoyer votre demande. Veuillez réessayer plus tard."
               }
-            },
-            modal: {
-              close: "Fermer [ESC]"
             },
             footer: {
               copy: "© {year} Proddigi Films, S.L. · Barcelone",
@@ -2086,11 +1967,7 @@
       const projectTypeSelect = document.getElementById("input-type");
       const reelMetaEls = document.querySelectorAll("[data-reel-meta]");
 
-      // Modal elements
-      const modal = document.getElementById("vimeo-modal");
-      const modalCloseBtn = document.getElementById("modal-close");
-      const modalPlayer = document.getElementById("modal-player");
-      const modalTitle = document.getElementById("modal-title");
+      const reelIframe = document.getElementById("reel-iframe");
 
       // Mobile drawer elements
       const hamburgerBtn = document.getElementById("hamburger-btn");
@@ -2163,6 +2040,7 @@
           if (reel.vimeoId) PRODDIGI_CMS.showreel.vimeoId = String(reel.vimeoId);
           if (reel.duration) PRODDIGI_CMS.showreel.duration = reel.duration;
           renderReelMeta();
+          syncReelPlayer();
         } catch {
           // Static hosting without API: keep curated defaults
         }
@@ -2302,59 +2180,29 @@
       }
 
       /* ------------------------------------------------------------------------
-         5. VIMEO LIGHTBOX (<dialog>) — iframe cleared on close/Escape
+         5. INLINE REEL PLAYER (no modal)
          ------------------------------------------------------------------------ */
-      function openShowreelModal() {
-        const reel = PRODDIGI_CMS.showreel;
-        modalTitle.textContent = `PRODDIGI REEL · ${reel.duration}`;
+      const VIMEO_ORIGIN = "https://player.vimeo.com";
 
-        modalPlayer.innerHTML = "";
-        const iframe = document.createElement("iframe");
-        iframe.src = `https://player.vimeo.com/video/${encodeURIComponent(reel.vimeoId)}?autoplay=1&title=0&byline=0&portrait=0&dnt=1`;
-        iframe.title = "Proddigi Reel";
-        iframe.allow = "autoplay; fullscreen; picture-in-picture; clipboard-write";
-        iframe.allowFullscreen = true;
-        modalPlayer.appendChild(iframe);
-
-        if (typeof modal.showModal === "function") {
-          modal.showModal();
-        } else {
-          modal.setAttribute("open", "");
-        }
+      function getReelSrc() {
+        return `${VIMEO_ORIGIN}/video/${encodeURIComponent(PRODDIGI_CMS.showreel.vimeoId)}?title=0&byline=0&portrait=0&dnt=1`;
       }
 
-      function closeVimeoModal() {
-        modalPlayer.innerHTML = "";
-        if (modal.open) {
-          modal.close();
-        }
+      function syncReelPlayer() {
+        const src = getReelSrc();
+        if (reelIframe.src !== src) reelIframe.src = src;
       }
 
-      function initModal() {
-        document.querySelectorAll("[data-open-showreel]").forEach((btn) => {
-          btn.addEventListener("click", openShowreelModal);
-        });
+      function playReel() {
+        // Vimeo Player postMessage API; the click is the user gesture that allows playback with sound
+        const send = () => reelIframe.contentWindow?.postMessage(JSON.stringify({ method: "play" }), VIMEO_ORIGIN);
+        send();
+        reelIframe.addEventListener("load", () => setTimeout(send, 400), { once: true });
+      }
 
-        modalCloseBtn.addEventListener("click", closeVimeoModal);
-
-        modal.addEventListener("click", (event) => {
-          const rect = modal.getBoundingClientRect();
-          const clickedInside =
-            event.clientX >= rect.left &&
-            event.clientX <= rect.right &&
-            event.clientY >= rect.top &&
-            event.clientY <= rect.bottom;
-          if (!clickedInside) {
-            closeVimeoModal();
-          }
-        });
-
-        modal.addEventListener("cancel", () => {
-          modalPlayer.innerHTML = "";
-        });
-
-        modal.addEventListener("close", () => {
-          modalPlayer.innerHTML = "";
+      function initReel() {
+        document.querySelectorAll("[data-play-reel]").forEach((el) => {
+          el.addEventListener("click", playReel);
         });
       }
 
@@ -2389,7 +2237,7 @@
 
       function registerRevealTargets(root = document) {
         const targets = root.querySelectorAll(
-          ".intro-body > *, #reel .section-header, .reel-poster, .reel-notes, #what-we-do .section-header, article.service-item, .services-capabilities, #about .section-header, .about-aside, .about-content, #contact .section-header, .contact-details, form.contact-form"
+          ".intro-body > *, #reel .section-header, .reel-player, .reel-notes, #what-we-do .section-header, article.service-item, .services-capabilities, #about .section-header, .about-aside, .about-content, #contact .section-header, .contact-details, form.contact-form"
         );
 
         targets.forEach((el) => {
@@ -2692,7 +2540,7 @@
       initTheme();
       const alignActiveRoute = initNavigationAndTransitions();
       initLanguage();
-      initModal();
+      initReel();
       initContactForm();
       renderReelMeta();
       loadShowreelData().then(alignActiveRoute);
