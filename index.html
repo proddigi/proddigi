@@ -701,6 +701,24 @@
             animation: heroRiseIn 820ms var(--ease-cinema) 120ms both;
           }
 
+          & .hero-pretitle {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0 0.5em;
+            margin-bottom: clamp(0.75rem, 1.5vw, 1.25rem);
+            font-size: var(--text-sm);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: var(--tracking-title);
+            color: rgba(244, 244, 245, 0.88);
+            animation: heroRiseIn 820ms var(--ease-cinema) 60ms both;
+
+            & .hero-pretitle-years {
+              color: #6b95e0;
+              font-variant-numeric: tabular-nums;
+            }
+          }
+
           & .hero-aside {
             display: flex;
             flex-direction: column;
@@ -1301,6 +1319,7 @@
         .hero-poster-wrap,
         img.hero-poster,
         .hero-copy h1,
+        .hero-pretitle,
         .hero-aside,
         .hero-actions,
         main > section,
@@ -1434,7 +1453,14 @@
           <div class="hero-overlay">
             <div class="container">
               <div class="hero-copy">
-                <h1 id="hero-heading" data-i18n="intro.headline">Film &amp; photography production.</h1>
+                <hgroup>
+                  <!-- Anniversary signature as pre-title (2027 campaign; remove with the footer one) -->
+                  <p class="hero-pretitle">
+                    <span data-i18n="footer.anniversary">25 years of Proddigi.</span>
+                    <span class="hero-pretitle-years">2002–2027</span>
+                  </p>
+                  <h1 id="hero-heading" data-i18n="intro.headline">Film &amp; photography production.</h1>
+                </hgroup>
                 <div class="hero-aside">
                   <p class="hero-tagline" data-i18n="intro.tagline">A cinematic eye. A collaborative spirit.</p>
                   <p class="hero-since" data-i18n="intro.since">Since 2002.</p>

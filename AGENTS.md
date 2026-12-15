@@ -29,7 +29,7 @@ This document defines the strict architectural constraints for maintaining and e
 7. **Brand Identity (`_docs/`)**
    - Logo and `pd` icon come from the client's `LOGO-ICONO_27_FINAL` pack (`public/images/brand/`). The header logo and About mark are inline SVGs using `currentColor`; the favicon is `pd-icon-outline.svg` (preferred "contornos inclinados" version) with an internal `prefers-color-scheme` style so it reads on light and dark browser chrome.
    - Typography is Helvetica Neue LT Pro Condensed (fallback Roboto Condensed): uppercase bold condensed titles, condensed body, tight leading, justified copy. Brand blue `#1A55B5` (`--brand`) is the only colour accent for titles and active states.
-   - The anniversary signature ("25 years of Proddigi. 2002–2027") is always visible in the footer (the site launches in 2027); remove it manually when the 2027 campaign ends.
+   - The anniversary signature ("25 years of Proddigi. 2002–2027") is always visible as the hero pre-title and in the footer (the site launches in 2027); remove both manually when the 2027 campaign ends.
 
 ## Verification Checklist
 

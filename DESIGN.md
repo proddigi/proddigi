@@ -15,7 +15,7 @@ Source documents in `_docs/` (kept out of git): `CONTENIDO WEBSITE 2027 - 261215
 - **What we do**: exactly five services — Meetings & Events · Interviews & Filmed messages · Campaigns & Launches · Training & Education · Event Photography — plus the capabilities line (concept, filming, editing, sound design, motion graphics, CGI, AI-generated imagery).
 - **About**: four paragraphs (25 years in corporate audiovisual production; pharmaceutical focus — Marketing, Brand Teams, Medical Affairs, Training; compact core team + freelancers; mostly EU with international productions).
 - **Contact**: "Let's talk." · `info@proddigi.com` (pending client confirmation) · Barcelona. No phone, street address or portfolio grid.
-- **Anniversary signature, 2027 only**: "25 years of Proddigi. 2002–2027". The site goes live in 2027, so it is always visible; remove it when the campaign ends.
+- **Anniversary signature, 2027 only**: "25 years of Proddigi. 2002–2027". The site goes live in 2027, so it is always visible — as the hero pre-title above the H1 and in the footer; remove both when the campaign ends.
 - English is the source text; Spanish and French are translations to be reviewed by the client.
 
 ### Typography (`TIPOGRAFIA`)
@@ -67,7 +67,7 @@ Source documents in `_docs/` (kept out of git): `CONTENIDO WEBSITE 2027 - 261215
 ## 6. Layout & Section Architecture
 
 1. **Sticky Header**: logo — `Reel · What we do · About · Contact` — `English · Español · Français` + bare theme switch. Collapses to logo + hamburger drawer at `<= 960px`.
-2. **Introduction (`#intro`, `/`)**: full-bleed still with "Film & photography production." headline, tagline "A cinematic eye. A collaborative spirit." and "Since 2002.", followed by the intro copy in two columns.
+2. **Introduction (`#intro`, `/`)**: full-bleed still with the anniversary pre-title ("25 years of Proddigi. 2002–2027", years in blue), "Film & photography production." headline, tagline "A cinematic eye. A collaborative spirit." and "Since 2002.", followed by the intro copy in two columns.
 3. **Reel (`#reel`)**: 16:9 showreel poster opening the `<dialog>` Vimeo player, with the confidentiality and AI notices.
 4. **What we do (`#what-we-do`)**: five typographic rows (index · title · description), no icons, closing capabilities line.
 5. **About (`#about`)**: `pd` outline mark + four justified paragraphs.
