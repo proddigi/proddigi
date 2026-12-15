@@ -1,6 +1,6 @@
 {
-  "name": "proddigi — Estudi Audiovisual Barcelona",
-  "description": "Estudi de producció audiovisual i direcció creativa a Barcelona. Cinema publicitari, documentals, contingut corporatiu i esdeveniments.",
+  "name": "Proddigi — Film & photography production",
+  "description": "Barcelona-based production company creating audiovisual content for corporate and marketing communications. Since 2002.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

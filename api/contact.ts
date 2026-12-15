@@ -19,10 +19,12 @@ class ContactDeliveryError extends Error {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PROJECT_LABELS: Record<string, string> = {
-  commercial: "Commercial",
-  corporate: "Corporate",
-  events: "Events",
-  documentary: "Documentary",
+  meetings: "Meetings & Events",
+  interviews: "Interviews & Filmed messages",
+  campaigns: "Campaigns & Launches",
+  training: "Training & Education",
+  photography: "Event Photography",
+  other: "Other",
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {

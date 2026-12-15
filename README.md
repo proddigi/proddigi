@@ -27,10 +27,10 @@ The main navigation provides direct URLs for each section:
 | Section | URL |
 | --- | --- |
 | Home | `https://proddigi.xarop.dev/` |
-| Portfolio | `https://proddigi.xarop.dev/portafoli` |
-| Services | `https://proddigi.xarop.dev/serveis` |
-| Studio | `https://proddigi.xarop.dev/estudi` |
-| Contact | `https://proddigi.xarop.dev/contacte` |
+| Reel | `https://proddigi.xarop.dev/reel` |
+| What we do | `https://proddigi.xarop.dev/what-we-do` |
+| About | `https://proddigi.xarop.dev/about` |
+| Contact | `https://proddigi.xarop.dev/contact` |
 
 GitHub Pages must serve the single-page site for these paths (for example with a `404.html` copy of `index.html`), which scrolls to the
 requested section and updates its page metadata and canonical URL. The sitemap
@@ -54,9 +54,12 @@ connected to GitHub Pages.
 - **Legacy Vercel API:** Serverless functions in `api/vimeo/` provided
   `/api/vimeo/portfolio` and `/api/vimeo/showreel`. GitHub Pages is static and
   cannot run them (see below).
-- **Portfolio data:** Localized copy (`ca`, `es`, `en`) and fallback data are
-  defined in `PRODDIGI_CMS` in `index.html` and `CURATED_PORTFOLIO` in
-  `server.ts`.
+- **Site copy:** Localized copy (`en`, `es`, `fr`) lives in `PRODDIGI_CMS` in
+  `index.html`, following the client brief in `_docs/` (English source text;
+  Spanish and French are translations). The visitor's browser language picks
+  the initial language. `CURATED_PORTFOLIO` in `server.ts` still backs
+  `/api/vimeo/portfolio`, but the page no longer shows a portfolio grid — only
+  the showreel.
 
 The Vimeo access token stays server-side. The portfolio endpoint uses the
 authenticated Vimeo API when configured and otherwise falls back to public
@@ -178,10 +181,10 @@ After a deployment, check the website and both JSON endpoints:
 
 ```text
 https://proddigi.xarop.dev/
-https://proddigi.xarop.dev/portafoli
-https://proddigi.xarop.dev/serveis
-https://proddigi.xarop.dev/estudi
-https://proddigi.xarop.dev/contacte
+https://proddigi.xarop.dev/reel
+https://proddigi.xarop.dev/what-we-do
+https://proddigi.xarop.dev/about
+https://proddigi.xarop.dev/contact
 https://proddigi.xarop.dev/sitemap.xml
 https://proddigi.xarop.dev/robots.txt
 https://proddigi.xarop.dev/humans.txt

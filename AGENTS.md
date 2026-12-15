@@ -12,11 +12,11 @@ This document defines the strict architectural constraints for maintaining and e
 3. **Theme & Icon Restraint**
    - Default to Dark Mode (`html[data-theme="dark"]`) and support Light Mode (`html[data-theme="light"]`).
    - Keep the theme toggle minimal with no text labels and no sun/moon icons.
-   - Avoid decorative stock icons inside the Services (`#serveis`) grid.
-   - The blinking crimson `REC` indicator (`#contacte`) is the sole intentional status pulse in the UI.
-4. **Multilingual Consistency (`ca` / `es` / `en`)**
-   - Every visible string and accessibility label must be defined across `ca`, `es`, and `en` in `PRODDIGI_CMS.i18n`.
-   - Changing language must immediately re-render static `[data-i18n]` elements, dynamic portfolio cards, filter tabs, services, form placeholders, and subsequent `<dialog>` opens.
+   - Avoid decorative stock icons inside the What we do (`#what-we-do`) list.
+   - The blinking crimson `REC` indicator (`#contact`) is the sole intentional status pulse in the UI.
+4. **Multilingual Consistency (`en` / `es` / `fr`)**
+   - Every visible string and accessibility label must be defined across `en`, `es`, and `fr` in `PRODDIGI_CMS.i18n`.
+   - Changing language must immediately re-render static `[data-i18n]` elements, services, project-type options, form placeholders, and subsequent `<dialog>` opens.
 5. **Vimeo API & Server Architecture (`server.ts`)**
    - Keep Vimeo access tokens strictly server-side (`process.env.VIMEO_ACCESS_TOKEN`). Never expose secrets or render API-key input forms in the UI.
    - Keep `server.ts` compatible with both `tsx server.ts` and Node 22 native TypeScript execution (`node server.ts`) by avoiding non-erasable TypeScript syntax such as `enum` or constructor parameter properties.
@@ -25,6 +25,11 @@ This document defines the strict architectural constraints for maintaining and e
    - Only animate compositor properties (`opacity`, `transform`).
    - Respect `@media (prefers-reduced-motion: reduce)`.
    - Keep programmatic smooth-scroll locking intact so intermediate sections do not flicker active navigation states during anchor jumps.
+
+7. **Brand Identity (`_docs/`)**
+   - Logo and `pd` icon come from the client's `LOGO-ICONO_27_FINAL` pack (`public/images/brand/`). The header logo and About mark are inline SVGs using `currentColor`; the favicon is `pd-icon-outline.svg` (preferred "contornos inclinados" version) with an internal `prefers-color-scheme` style so it reads on light and dark browser chrome.
+   - Typography is Helvetica Neue LT Pro Condensed (fallback Roboto Condensed): uppercase bold condensed titles, condensed body, tight leading, justified copy. Brand blue `#1A55B5` (`--brand`) is the only colour accent for titles and active states.
+   - The anniversary signature ("25 years of Proddigi. 2002–2027") only renders during 2027 (preview with `?anniversary`).
 
 ## Verification Checklist
 
