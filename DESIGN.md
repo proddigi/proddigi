@@ -10,7 +10,7 @@ Source documents in `_docs/` (kept out of git): `CONTENIDO WEBSITE 2027 - 261215
 
 ### Content & structure (`CONTENIDO WEBSITE 2027`)
 - **Header**: `PRODDIGI` — `Reel · What we do · About · Contact` — `English · Español · Français`.
-- **Introduction**: "Film & photography production." + three short paragraphs (Barcelona-based production company for corporate and marketing communications; core team + network of specialists; every stage from concept to filming, editing and sound) + "A cinematic eye. A collaborative spirit." + "Since 2002."
+- **Introduction**: "Film & photography production." + three short paragraphs (Barcelona-based production company for corporate and marketing communications; core team + network of specialists; every stage from concept to filming, editing and sound) + "A cinematic eye. A collaborative spirit." + "Since 2002." (dropped from the hero: redundant with the anniversary pre-title "2002–2027"; kept only in SEO meta descriptions)
 - **Reel**: must carry two notices — most work is confidential (internal audiences), and some reel visuals are partially or fully AI-generated, with faces and sensitive details altered by AI for privacy and confidentiality.
 - **What we do**: exactly five services — Meetings & Events · Interviews & Filmed messages · Campaigns & Launches · Training & Education · Event Photography — plus the capabilities line (concept, filming, editing, sound design, motion graphics, CGI, AI-generated imagery).
 - **About**: four paragraphs (25 years in corporate audiovisual production; pharmaceutical focus — Marketing, Brand Teams, Medical Affairs, Training; compact core team + freelancers; mostly EU with international productions).
@@ -67,7 +67,7 @@ Source documents in `_docs/` (kept out of git): `CONTENIDO WEBSITE 2027 - 261215
 ## 6. Layout & Section Architecture
 
 1. **Sticky Header**: logo — `Reel · What we do · About · Contact` — `English · Español · Français` + bare theme switch. Collapses to logo + hamburger drawer at `<= 960px`.
-2. **Introduction (`#intro`, `/`)**: full-bleed still with the anniversary pre-title ("25 years of Proddigi. 2002–2027", years in blue), "Film & photography production." headline, tagline "A cinematic eye. A collaborative spirit." and "Since 2002.", followed by the intro copy in two columns.
+2. **Introduction (`#intro`, `/`)**: full-bleed still with the anniversary pre-title ("25 years of Proddigi. 2002–2027", years in blue), "Film & photography production." headline, and tagline "A cinematic eye. A collaborative spirit.", followed by the intro copy in two columns.
 3. **Reel (`#reel`)**: 16:9 showreel poster opening the `<dialog>` Vimeo player, with the confidentiality and AI notices.
 4. **What we do (`#what-we-do`)**: five typographic rows (index · title · description), no icons, closing capabilities line.
 5. **About (`#about`)**: `pd` outline mark + four justified paragraphs.
