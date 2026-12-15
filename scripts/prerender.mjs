@@ -4,7 +4,8 @@
  * Writes one static HTML page per language and section from PRODDIGI_CMS.routes
  * (e.g. dist/es/que-hacemos/index.html), each with its own <html lang>, title,
  * description, canonical, hreflang alternates, Open Graph locale and translated
- * copy, plus dist/404.html and a multilingual dist/sitemap.xml.
+ * copy, plus dist/404.html and a multilingual sitemap.xml (written to dist/ and
+ * kept in sync in public/sitemap.xml).
  * The client script then hydrates the same page (language switch, scrollspy).
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -128,9 +129,20 @@ const sitemapUrls = CMS.languages
   )
   .join("\n");
 
-writeFileSync(
-  path.join(DIST, "sitemap.xml"),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemapUrls}\n</urlset>\n`
-);
+const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${sitemapUrls}\n</urlset>\n`;
+writeFileSync(path.join(DIST, "sitemap.xml"), sitemap);
+
+// Keep the committed copy in public/ in sync with the routes table
+const publicSitemap = path.resolve(import.meta.dirname, "..", "public", "sitemap.xml");
+let current = "";
+try {
+  current = readFileSync(publicSitemap, "utf8");
+} catch {
+  current = "";
+}
+if (current !== sitemap) {
+  writeFileSync(publicSitemap, sitemap);
+  console.log("prerender: public/sitemap.xml updated");
+}
 
 console.log(`prerender: ${written.length} pages + 404.html + sitemap.xml`);
