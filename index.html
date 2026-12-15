@@ -1606,8 +1606,8 @@
 
     <footer>
       <div class="container">
-        <!-- Anniversary signature: shown only during 2027 (or with ?anniversary for previews) -->
-        <p class="anniversary" id="anniversary" hidden>
+        <!-- Anniversary signature (client brief: 2027 campaign). Always visible; remove this block when the 2027 campaign ends. -->
+        <p class="anniversary">
           <strong data-i18n="footer.anniversary">25 years of Proddigi.</strong>
           <span>2002–2027</span>
         </p>
@@ -1650,8 +1650,7 @@
           domain: "proddigi.com",
           email: "info@proddigi.com",
           city: "Barcelona",
-          foundedYear: 2002,
-          anniversaryYear: 2027
+          foundedYear: 2002
         },
 
         languages: ["en", "es", "fr"],
@@ -2580,17 +2579,7 @@
       }
 
       /* ------------------------------------------------------------------------
-         7. ANNIVERSARY SIGNATURE (2027 only)
-         ------------------------------------------------------------------------ */
-      function initAnniversary() {
-        const el = document.getElementById("anniversary");
-        const isAnniversaryYear = new Date().getFullYear() === PRODDIGI_CMS.meta.anniversaryYear;
-        const isPreview = new URLSearchParams(window.location.search).has("anniversary");
-        el.hidden = !(isAnniversaryYear || isPreview);
-      }
-
-      /* ------------------------------------------------------------------------
-         8. CONTACT FORM HANDLER
+         7. CONTACT FORM HANDLER
          ------------------------------------------------------------------------ */
       function initContactForm() {
         const form = document.getElementById("contact-form");
@@ -2690,7 +2679,6 @@
       const alignActiveRoute = initNavigationAndTransitions();
       initLanguage();
       initModal();
-      initAnniversary();
       initContactForm();
       renderReelMeta();
       loadShowreelData().then(alignActiveRoute);

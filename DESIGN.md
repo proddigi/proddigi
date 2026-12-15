@@ -15,7 +15,7 @@ Source documents in `_docs/` (kept out of git): `CONTENIDO WEBSITE 2027 - 261215
 - **What we do**: exactly five services — Meetings & Events · Interviews & Filmed messages · Campaigns & Launches · Training & Education · Event Photography — plus the capabilities line (concept, filming, editing, sound design, motion graphics, CGI, AI-generated imagery).
 - **About**: four paragraphs (25 years in corporate audiovisual production; pharmaceutical focus — Marketing, Brand Teams, Medical Affairs, Training; compact core team + freelancers; mostly EU with international productions).
 - **Contact**: "Let's talk." · `info@proddigi.com` (pending client confirmation) · Barcelona. No phone, street address or portfolio grid.
-- **Anniversary signature, 2027 only**: "25 years of Proddigi. 2002–2027".
+- **Anniversary signature, 2027 only**: "25 years of Proddigi. 2002–2027". The site goes live in 2027, so it is always visible; remove it when the campaign ends.
 - English is the source text; Spanish and French are translations to be reviewed by the client.
 
 ### Typography (`TIPOGRAFIA`)
@@ -72,4 +72,4 @@ Source documents in `_docs/` (kept out of git): `CONTENIDO WEBSITE 2027 - 261215
 4. **What we do (`#what-we-do`)**: five typographic rows (index · title · description), no icons, closing capabilities line.
 5. **About (`#about`)**: `pd` outline mark + four justified paragraphs.
 6. **Contact (`#contact`)**: "Let's talk.", `info@proddigi.com`, Barcelona, `REC` indicator and inquiry form.
-7. **Footer**: copyright, xarop.com credit, and the **2027-only** anniversary signature "25 years of Proddigi. 2002–2027" (preview with `?anniversary`).
+7. **Footer**: copyright, xarop.com credit, and the anniversary signature "25 years of Proddigi. 2002–2027" (always visible; remove after 2027).
