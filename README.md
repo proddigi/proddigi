@@ -38,7 +38,7 @@ The table lives in `PRODDIGI_CMS.routes` (`index.html`). After `vite build`,
 (e.g. `dist/es/que-hacemos/index.html`) with its own `<html lang>`, title,
 description, canonical URL, `hreflang` alternates, `og:locale` and translated
 copy, plus `dist/404.html` (`noindex`) and a multilingual
-`dist/sitemap.xml` with `xhtml:link` alternates. Every URL therefore returns a
+`sitemap.xml` with `xhtml:link` alternates (written to `dist/` and kept in sync in `public/sitemap.xml`). Every URL therefore returns a
 real 200 page on GitHub Pages. In the browser, the URL decides the language;
 only the bare English home (`/`) switches to the visitor's saved or browser
 language. The language switcher moves to the equivalent URL in the other
