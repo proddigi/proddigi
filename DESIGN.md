@@ -10,7 +10,7 @@ Source documents in `_docs/` (kept out of git): `CONTENIDO WEBSITE 2027 - 261215
 
 ### Content & structure (`CONTENIDO WEBSITE 2027`)
 - **Header**: `PRODDIGI` — `Reel · What we do · About · Contact` — `English · Español · Français`.
-- **Introduction**: "Film & photography production." + three short paragraphs (Barcelona-based production company for corporate and marketing communications; core team + network of specialists; every stage from concept to filming, editing and sound) + "A cinematic eye. A collaborative spirit." + "Since 2002." (dropped from the hero: redundant with the anniversary pre-title "2002–2027"; kept only in SEO meta descriptions)
+- **Introduction**: "Film & photography production." + three short paragraphs (Barcelona-based production company for corporate and marketing communications; core team + network of specialists; every stage from concept to filming, editing and sound) + "A cinematic eye. A collaborative spirit." + "Since 2002." (dropped from the hero: redundant with the anniversary pre-title "2002–2027")
 - **Reel**: must carry two notices — most work is confidential (internal audiences), and some reel visuals are partially or fully AI-generated, with faces and sensitive details altered by AI for privacy and confidentiality.
 - **What we do**: exactly five services — Meetings & Events · Interviews & Filmed messages · Campaigns & Launches · Training & Education · Event Photography — plus the capabilities line (concept, filming, editing, sound design, motion graphics, CGI, AI-generated imagery).
 - **About**: four paragraphs (25 years in corporate audiovisual production; pharmaceutical focus — Marketing, Brand Teams, Medical Affairs, Training; compact core team + freelancers; mostly EU with international productions).
