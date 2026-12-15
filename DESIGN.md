@@ -72,7 +72,7 @@ Source documents in `_docs/` (kept out of git): `CONTENIDO WEBSITE 2027 - 261215
 1. **Sticky Header**: logo — `Reel · What we do · About · Contact` — `English · Español · Français` + bare theme switch. Collapses to logo + hamburger drawer at `<= 960px`.
 2. **Introduction (`#intro`, `/`)**: full-bleed still with the anniversary pre-title ("25 years of Proddigi. 2002–2027", years in blue), "Film & photography production." headline, and tagline "A cinematic eye. A collaborative spirit.", followed by the intro copy in two columns.
 3. **Reel (`#reel`)**: Vimeo player embedded directly in the page (16:9, no modal — client request), with the confidentiality and AI notices. The hero "Watch the reel" button scrolls to it and starts playback.
-4. **What we do (`#what-we-do`)**: five typographic rows (index · title · description), no icons, closing capabilities line.
+4. **What we do (`#what-we-do`)**: five typographic rows (index · title · description), no icons, closing capabilities line. Service indexes are numbered under the section number (`02.1`, `02.2`… derived from the section kicker) so they read as sub-items, not as new sections.
 5. **About (`#about`)**: `pd` outline mark + four justified paragraphs.
 6. **Contact (`#contact`)**: "Let's talk.", `info@proddigi.com`, Barcelona, `REC` indicator and inquiry form.
 7. **Footer**: copyright, xarop.com credit, and the anniversary signature "25 years of Proddigi. 2002–2027" (always visible; remove after 2027).
