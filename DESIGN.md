@@ -25,7 +25,7 @@ Source documents in `_docs/` (kept out of git): `CONTENIDO WEBSITE 2027 - 261215
 - Line spacing 1.0 inside paragraphs; small extra gap (0.3–0.5) between paragraphs.
 - Text preferably **justified**.
 - Colour: blacks and greys first; **blue** to differentiate specific titles.
-- Open question: whether Word "spacing 1.0 / 0.7" means expanded or condensed tracking — exposed as `--tracking-title` / `--tracking-body`.
+- **Resolved from the .docx XML** (both client documents are formatted with these rules): "spacing" is Word **character spacing, expanded** — `w:spacing w:val="20"` (+1.0pt) on 14pt bold titles and `w:val="14"` (+0.7pt) on 11pt body, in "Helvetica Neue LT Pro 57 Condensed". Line spacing is Word "single"; paragraphs have 3pt after (`w:after="60"`).
 
 ### Logo & icon (`LOGO-ICONO_27_FINAL`)
 - Main logo in blue / white / black, with a "Para reducción" cut for small sizes.
@@ -60,8 +60,8 @@ Source documents in `_docs/` (kept out of git): `CONTENIDO WEBSITE 2027 - 261215
 ## 5. Typography
 
 - **Brand typeface**: Helvetica Neue LT Pro Condensed (Light, Condensed, Medium, Bold, Heavy) via `@font-face` `local()` sources. Requires a webfont licence to self-host; until then the web fallback is **Roboto Condensed** (Google Fonts).
-- **Titles**: uppercase, bold condensed, `letter-spacing: var(--tracking-title)` (0.04em), `line-height: 1`.
-- **Body**: condensed, `letter-spacing: var(--tracking-body)`, `line-height: 1.3`, paragraph gap `0.5em`, **justified** (`.prose`, with hyphenation; left-aligned below 600px to avoid rivers).
+- **Titles**: uppercase, bold condensed, `letter-spacing: var(--tracking-title)` (0.07em ≈ +1pt at 14pt), `line-height: 1`.
+- **Body**: condensed, `letter-spacing: var(--tracking-body)` (0.064em ≈ +0.7pt at 11pt), `line-height: 1.2` (Word single), paragraph gap `0.27em` (3pt at 11pt), **justified** (`.prose`, with hyphenation; left-aligned below 600px to avoid rivers).
 - **Fluid Scale**: Hero `clamp(2.75rem, 1.8rem + 4.6vw, 6rem)`, section headings `clamp(2.25rem, 1.8rem + 2vw, 3.5rem)`, body `clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem)`.
 
 ## 6. Layout & Section Architecture

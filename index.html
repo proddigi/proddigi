@@ -87,13 +87,15 @@
       :root {
         --font-sans: "Proddigi Condensed", "Roboto Condensed", "Helvetica Neue", "Arial Narrow", sans-serif;
 
-        /* Brand typography rules (see _docs/TIPOGRAFIA): uppercase bold condensed
-           titles, lowercase condensed body, tight leading, justified text. */
-        --tracking-title: 0.04em;
-        --tracking-body: 0.01em;
+        /* Brand typography rules (see _docs/TIPOGRAFIA). Values measured from the
+           client's own .docx formatting: Word character spacing "expanded" +1.0pt on
+           14pt bold titles (≈0.07em) and +0.7pt on 11pt body (≈0.064em); single line
+           spacing (≈1.2); 3pt after each paragraph (≈0.27em). */
+        --tracking-title: 0.07em;
+        --tracking-body: 0.064em;
         --leading-title: 1;
-        --leading-body: 1.3;
-        --paragraph-gap: 0.5em;
+        --leading-body: 1.2;
+        --paragraph-gap: 0.27em;
 
         /* Fluid Typography Scale */
         --text-xs: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
