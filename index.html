@@ -95,7 +95,7 @@
         --tracking-body: 0.064em;
         --leading-title: 1;
         --leading-body: 1.2;
-        --paragraph-gap: 0.27em;
+        --paragraph-gap: 1em;
 
         /* Fluid Typography Scale */
         --text-xs: clamp(0.8125rem, 0.78rem + 0.12vw, 0.875rem);
@@ -110,6 +110,11 @@
         --container-max: 1360px;
         --gutter: clamp(1.25rem, 3vw, 3rem);
         --section-space: clamp(4rem, 7.5vw, 7.5rem);
+
+        /* Shared two-column grid: left = headings / labels / asides, right = content.
+           Every section uses it so right-hand columns share the same vertical line. */
+        --grid-cols: minmax(0, 5fr) minmax(0, 7fr);
+        --grid-gap: clamp(2rem, 5vw, 5rem);
         --header-height: 4rem;
 
         /* Motion */
@@ -137,7 +142,7 @@
         --header-bg: rgba(10, 10, 11, 0.84);
         /* Lighter tint of the brand blue for legible text on dark backgrounds */
         --brand: #6b95e0;
-        --logo: #f4f4f5;
+        --logo: var(--brand);
         --accent: #e12d39;
         color-scheme: dark;
       }
@@ -153,7 +158,7 @@
         --border-strong: rgba(0, 0, 0, 0.26);
         --header-bg: rgba(250, 250, 250, 0.86);
         --brand: var(--brand-blue);
-        --logo: var(--brand-blue);
+        --logo: var(--brand);
         --accent: #c81e2b;
         color-scheme: light;
       }
@@ -257,6 +262,21 @@
         max-width: var(--container-max);
         margin-inline: auto;
         padding-inline: var(--gutter);
+      }
+
+      .split {
+        display: grid;
+        grid-template-columns: var(--grid-cols);
+        column-gap: var(--grid-gap);
+        row-gap: clamp(1.5rem, 3vw, 2.5rem);
+
+        & > .col-2 {
+          grid-column: 2;
+        }
+
+        & > .span-all {
+          grid-column: 1 / -1;
+        }
       }
 
       /* Justified editorial copy (brand preference) */
@@ -687,10 +707,7 @@
         }
 
         & .hero-copy {
-          display: grid;
-          grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
-          gap: clamp(1.5rem, 4vw, 4rem);
-          align-items: end;
+          row-gap: clamp(1rem, 2vw, 1.5rem);
           margin-bottom: clamp(1.75rem, 3vw, 2.5rem);
 
           & h1 {
@@ -730,7 +747,6 @@
               font-weight: 300;
               color: rgba(244, 244, 245, 0.9);
               line-height: 1.2;
-              max-width: 26ch;
             }
           }
         }
@@ -786,9 +802,6 @@
       }
 
       .intro-body {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        gap: clamp(2rem, 5vw, 5rem);
         padding-top: var(--section-space);
 
         & .intro-lead {
@@ -800,20 +813,12 @@
 
         & .prose {
           color: var(--text-muted);
-          max-width: 60ch;
         }
       }
 
       /* ==========================================================================
          2. REEL (#reel)
          ========================================================================== */
-      .reel-split {
-        display: grid;
-        grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-        gap: clamp(2rem, 4vw, 4rem);
-        align-items: end;
-      }
-
       /* Inline Vimeo player (no modal) */
       .reel-player {
         position: relative;
@@ -850,14 +855,20 @@
       }
 
       article.service-item {
-        display: grid;
-        grid-template-columns: 4rem minmax(0, 1fr) minmax(0, 1.25fr);
-        gap: 1rem clamp(1.5rem, 3vw, 3rem);
+        row-gap: 0.75rem;
         align-items: baseline;
         padding-block: clamp(1.25rem, 2.5vw, 2rem);
         border-top: 1px solid var(--border-strong);
 
+        & .service-head {
+          display: flex;
+          align-items: baseline;
+          gap: 1.25rem;
+        }
+
         & .service-index {
+          flex-shrink: 0;
+          min-width: 1.5rem;
           font-size: var(--text-xs);
           font-weight: 700;
           color: var(--brand);
@@ -871,14 +882,14 @@
 
         & p {
           color: var(--text-muted);
-          max-width: 56ch;
         }
       }
 
-      .services-capabilities {
+      .services-footer {
         margin-top: clamp(2rem, 3.5vw, 3rem);
-        max-width: 62ch;
-        margin-left: auto;
+      }
+
+      .services-capabilities {
         font-size: var(--text-lg);
         font-weight: 300;
         line-height: 1.2;
@@ -888,9 +899,6 @@
          4. ABOUT (#about)
          ========================================================================== */
       .about-split {
-        display: grid;
-        grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-        gap: clamp(2rem, 5vw, 5rem);
         align-items: start;
 
         & .about-aside {
@@ -906,7 +914,6 @@
 
         & .prose {
           color: var(--text-muted);
-          max-width: 64ch;
 
           & p:first-child {
             color: var(--text);
@@ -952,9 +959,6 @@
       }
 
       .contact-split {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-        gap: clamp(2.5rem, 5vw, 5rem);
         align-items: start;
       }
 
@@ -1140,12 +1144,13 @@
          RESPONSIVE BREAKPOINTS & MOBILE UX
          ========================================================================== */
       @media (max-width: 1024px) {
-        .hero-stage .hero-copy,
-        .intro-body,
-        .reel-split,
-        .about-split,
-        .contact-split {
-          grid-template-columns: 1fr;
+        .split {
+          grid-template-columns: minmax(0, 1fr);
+
+          & > .col-2,
+          & > .span-all {
+            grid-column: 1;
+          }
         }
 
         .about-split .about-aside {
@@ -1173,16 +1178,6 @@
 
         .hero-stage {
           min-height: clamp(440px, 68svh, 620px);
-        }
-      }
-
-      @media (max-width: 720px) {
-        article.service-item {
-          grid-template-columns: 2.5rem minmax(0, 1fr);
-
-          & p {
-            grid-column: 2;
-          }
         }
       }
 
@@ -1348,8 +1343,8 @@
 
           <div class="hero-overlay">
             <div class="container">
-              <div class="hero-copy">
-                <hgroup>
+              <div class="hero-copy split">
+                <hgroup class="span-all">
                   <!-- Anniversary signature as pre-title (2027 campaign; remove with the footer one) -->
                   <p class="hero-pretitle">
                     <span data-i18n="footer.anniversary">25 years of Proddigi.</span>
@@ -1357,7 +1352,7 @@
                   </p>
                   <h1 id="hero-heading" data-i18n="intro.headline">Film &amp; photography production.</h1>
                 </hgroup>
-                <div class="hero-aside">
+                <div class="hero-aside col-2">
                   <p class="hero-tagline" data-i18n="intro.tagline">A cinematic eye. A collaborative spirit.</p>
                 </div>
               </div>
@@ -1373,7 +1368,7 @@
           </div>
         </div>
 
-        <div class="container intro-body">
+        <div class="container intro-body split">
           <p class="intro-lead" data-i18n="intro.lead">
             Proddigi is a Barcelona-based production company creating audiovisual content for corporate and marketing communications.
           </p>
@@ -1398,8 +1393,8 @@
             </div>
           </div>
 
-          <div class="reel-split">
-            <div class="reel-player">
+          <div class="reel-split split">
+            <div class="reel-player span-all">
               <iframe
                 id="reel-iframe"
                 src="https://player.vimeo.com/video/106273274?title=0&amp;byline=0&amp;portrait=0&amp;dnt=1"
@@ -1410,7 +1405,7 @@
               ></iframe>
             </div>
 
-            <div class="reel-notes prose">
+            <div class="reel-notes prose col-2">
               <p data-i18n="reel.confidential">
                 Much of our work is created for internal audiences and remains confidential. Respecting that trust is part of how we work.
               </p>
@@ -1434,9 +1429,11 @@
 
           <div class="services-list" id="services-list"></div>
 
-          <p class="services-capabilities" data-i18n="services.capabilities">
-            Our production capabilities include concept development, filming, editing, sound design, motion graphics, CGI and AI-generated imagery.
-          </p>
+          <div class="services-footer split">
+            <p class="services-capabilities col-2" data-i18n="services.capabilities">
+              Our production capabilities include concept development, filming, editing, sound design, motion graphics, CGI and AI-generated imagery.
+            </p>
+          </div>
         </div>
       </section>
 
@@ -1450,7 +1447,7 @@
             </div>
           </div>
 
-          <div class="about-split">
+          <div class="about-split split">
             <div class="about-aside">
               <svg class="about-mark" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false" viewBox="-2 -2 155.72340 132">
 <path d="M47.7234 0 L151.7234 0 L132.44814 104 C129.9915 117.25483 117.25483 128 104 128 L0 128 L19.27526 24 C21.7319 10.74517 34.46856 0 47.7234 0 Z" fill="none" fill-rule="evenodd" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
@@ -1459,7 +1456,7 @@
 </svg>
             </div>
 
-            <div class="about-content prose">
+            <div class="about-content prose col-2">
               <p data-i18n="about.p1"></p>
               <p data-i18n="about.p2"></p>
               <p data-i18n="about.p3"></p>
@@ -1484,7 +1481,7 @@
             </div>
           </div>
 
-          <div class="contact-split">
+          <div class="contact-split split">
             <div class="contact-details">
               <a class="contact-email" href="mailto:info@proddigi.com" data-contact-email>info@proddigi.com</a>
               <p class="contact-city">Barcelona</p>
@@ -2056,7 +2053,7 @@
 
         PRODDIGI_CMS.services.forEach((svc, serviceIndex) => {
           const article = document.createElement("article");
-          article.className = "service-item";
+          article.className = "service-item split";
           article.style.setProperty("--reveal-delay", `${serviceIndex * 70}ms`);
 
           const idx = document.createElement("span");
@@ -2069,7 +2066,12 @@
           const p = document.createElement("p");
           p.textContent = svc.description[state.lang];
 
-          article.append(idx, h3, p);
+          const head = document.createElement("div");
+          head.className = "service-head";
+          head.append(idx, h3);
+          p.className = "col-2";
+
+          article.append(head, p);
           servicesList.appendChild(article);
         });
 

@@ -34,7 +34,7 @@ Source documents in `_docs/` (kept out of git): `CONTENIDO WEBSITE 2027 - 261215
 
 ## 3. Brand Assets
 
-- **Logo**: `public/images/brand/proddigi-logo.svg` ("Para reducción" cut, suited to small header sizes). Inlined in the header with `fill: currentColor` — white in dark mode, brand blue in light mode.
+- **Logo**: `public/images/brand/proddigi-logo.svg` ("Para reducción" cut, suited to small header sizes). Inlined in the header with `fill: currentColor` — always blue (`--brand`: logo blue `#1A55B5` in light mode, its lighter tint `#6B95E0` in dark mode, same as the About mark).
 - **Icon**: `public/images/brand/pd-icon-outline.svg` — "contornos inclinados" version (client preference). Used as favicon (internal `prefers-color-scheme` style: `#1A55B5` on light browser chrome, `#8FB0EC` on dark) and as the large mark in `#about`.
 
 ## 4. Color System (60-30-10 + Brand Blue)
@@ -61,10 +61,13 @@ Source documents in `_docs/` (kept out of git): `CONTENIDO WEBSITE 2027 - 261215
 
 - **Brand typeface**: Helvetica Neue LT Pro Condensed (Light, Condensed, Medium, Bold, Heavy) via `@font-face` `local()` sources. Requires a webfont licence to self-host; until then the web fallback is **Roboto Condensed** (Google Fonts).
 - **Titles**: uppercase, bold condensed, `letter-spacing: var(--tracking-title)` (0.07em ≈ +1pt at 14pt), `line-height: 1`.
-- **Body**: condensed, `letter-spacing: var(--tracking-body)` (0.064em ≈ +0.7pt at 11pt), `line-height: 1.2` (Word single), paragraph gap `0.27em` (3pt at 11pt), **justified** (`.prose`, with hyphenation; left-aligned below 600px to avoid rivers).
+- **Body**: condensed, `letter-spacing: var(--tracking-body)` (0.064em ≈ +0.7pt at 11pt), `line-height: 1.2` (Word single), paragraph gap `1em` (client asked for more air than the 3pt of the Word documents), **justified** (`.prose`, with hyphenation; left-aligned below 600px to avoid rivers).
 - **Fluid Scale**: Hero `clamp(2.75rem, 1.8rem + 4.6vw, 6rem)`, section headings `clamp(2.25rem, 1.8rem + 2vw, 3.5rem)`, body `clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem)`.
 
 ## 6. Layout & Section Architecture
+
+**Shared grid**: every section uses the `.split` utility — two columns `var(--grid-cols)` (`5fr / 7fr`) with `var(--grid-gap)`. Left column: headings, labels and asides (intro lead, service number + title, About mark, contact details). Right column (`.col-2`): content (body copy, service descriptions, reel notes, capabilities line, form). Full-width items use `.span-all` (hero headline, reel player). All right-hand text therefore starts on the same vertical line; no per-section `max-width`. Below 1024px it collapses to one column.
+
 
 1. **Sticky Header**: logo — `Reel · What we do · About · Contact` — `English · Español · Français` + bare theme switch. Collapses to logo + hamburger drawer at `<= 960px`.
 2. **Introduction (`#intro`, `/`)**: full-bleed still with the anniversary pre-title ("25 years of Proddigi. 2002–2027", years in blue), "Film & photography production." headline, and tagline "A cinematic eye. A collaborative spirit.", followed by the intro copy in two columns.
