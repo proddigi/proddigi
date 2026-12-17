@@ -25,9 +25,11 @@ const SECTIONS = Object.keys(CMS.routes.en);
 function extractCms(html) {
   const marker = "const PRODDIGI_CMS = ";
   const start = html.indexOf(marker);
-  const end = html.indexOf("\n      };\n", start);
-  if (start === -1 || end === -1) throw new Error("prerender: PRODDIGI_CMS not found in dist/index.html");
-  const literal = html.slice(start + marker.length, end + "\n      }".length);
+  const endMarker = /\r?\n {6}};\r?\n/g;
+  endMarker.lastIndex = start;
+  const match = endMarker.exec(html);
+  if (start === -1 || !match) throw new Error("prerender: PRODDIGI_CMS not found in dist/index.html");
+  const literal = html.slice(start + marker.length, match.index + match[0].lastIndexOf("}") + 1);
   return new Function(`return (${literal});`)();
 }
 
